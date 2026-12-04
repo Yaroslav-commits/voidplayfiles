@@ -499,7 +499,7 @@ async function openProfile(uid) {
 // ---------- Реферальные уровни ----------
 const LEVEL_IMG = ['gift-020', 'gift-065', 'gift-023', 'gift-090', 'gift-074', 'gift-126'];
 const LEVEL_HUE = ['#ff8a8a', '#ff9f1a', '#d16bff', '#4dc3ff', '#ffc94a', '#5df07a'];
-const levelsList = () => (api.state.levels || [{ n: 1, pct: 5, from: 0 }, { n: 2, pct: 7, from: 1000 }, { n: 3, pct: 10, from: 5000 }, { n: 4, pct: 12, from: 15000 }, { n: 5, pct: 15, from: 50000 }, { n: 6, pct: 20, from: 150000 }]);
+const levelsList = () => (api.state.levels || [{ n: 1, pct: 10, from: 0 }, { n: 2, pct: 15, from: 1000 }, { n: 3, pct: 20, from: 5000 }, { n: 4, pct: 25, from: 15000 }, { n: 5, pct: 30, from: 50000 }, { n: 6, pct: 40, from: 150000 }]);
 const levelCard = (L, cur = false) => `
   <div class="lvl ${cur ? 'is-cur' : ''}" style="--hue:${LEVEL_HUE[(L.n - 1) % 6]}">
     <span class="lvl__img">${giftImg({ id: LEVEL_IMG[(L.n - 1) % 6] })}</span>
@@ -656,6 +656,8 @@ const home = (() => {
     </button>`;
   }
 
+  // сначала открытые игры (две первые — большие плитки), потом закрытые и «скоро»
+  const sortedGames = () => [...GAMES].sort((a, b) => (b.route && api.gameOpen(b.id) ? 1 : 0) - (a.route && api.gameOpen(a.id) ? 1 : 0));
   const gameTile = (g, i) => {
     const open = g.route && api.gameOpen(g.id);
     return `
@@ -717,7 +719,7 @@ const home = (() => {
       </section>
 
       <div class="sec-h"><h2>${t('home.games')}</h2><span class="sec-h__aside"><span class="live-dot live-dot--green"></span>${active}/${GAMES.length}</span></div>
-      <section class="games" id="games">${GAMES.map(gameTile).join('')}</section>`;
+      <section class="games" id="games">${sortedGames().map(gameTile).join('')}</section>`;
 
     // --- живая лента
     const list = root.querySelector('#feed');
@@ -797,7 +799,7 @@ const home = (() => {
     // статусы игр могли поменяться (админ закрыл/открыл) — перерисовываем плитки
     const drawGames = () => {
       const a = root.querySelector('#games'), b = root.querySelector('#pvpCards');
-      if (a) a.innerHTML = GAMES.map(gameTile).join('');
+      if (a) a.innerHTML = sortedGames().map(gameTile).join('');
       if (b) b.innerHTML = pvpCards();
     };
     document.addEventListener('state', drawGames);
@@ -1315,7 +1317,7 @@ const bonus = (() => {
             : `<span class="task__prog">${x.progress}/${x.goal}</span>`;
           return `<div class="task ${x.claimed ? 'is-claimed' : done ? 'is-ready' : ''}">
             <span class="task__ring" style="--p:${pct}">${x.claimed ? icon.check : `<b>${Math.round(pct)}%</b>`}</span>
-            <div class="task__txt"><b>${esc(x.title)}</b><span>${esc(x.text)}</span>
+            <div class="task__txt"><b>${esc(tr(`task.${x.id}.t`, x.title))}</b><span>${esc(tr(`task.${x.id}.x`, x.text))}</span>
               <small>${star()}${t('task.reward', { n: x.reward })} · ${icon.clock}${t('task.left', { t: left(x.endsIn || 0) })}</small></div>
             ${btn}</div>`;
         }).join('') || emptyBox(t('common.empty'))}</section>
@@ -2217,7 +2219,11 @@ const crash = (() => {
     async function placeBet(amount, auto) {
       busy = true; drawBet();
       try { const r = await api.crashBet(amount, auto); balanceChanged(); busy = false; sound(); haptic('medium'); apply(r); }
-      catch (e) { busy = false; errToast(e); drawBet(); }
+      catch (e) {
+        busy = false;
+        if (e?.code === 'wait') { S.queued = { amount, auto }; toast(t('crash.queued', { n: fmt(amount) })); drawBet(); return; }   // самолётик уже взлетел — ставка уйдёт в следующий полёт
+        errToast(e); drawBet();
+      }
     }
     async function press() {
       if (!st || busy) return;
@@ -2404,7 +2410,7 @@ const cases = (() => {
         <section class="cgrid">${list.map((c) => `
           <button class="ccard ccard--${c.color}" data-case="${c.id}">
             <span class="ccard__glow"></span>${chestImg(c, 'ccard__art')}
-            <b class="ccard__name">${esc(c.name)}</b>
+            <b class="ccard__name">${esc(tr(`case.${c.id}`, c.name))}</b>
             <span class="ccard__top">${t('cases.upTo')} ${star()}${fmt(c.top)}</span>
             <span class="ccard__price">${star()}${fmt(c.price)}</span>
           </button>`).join('') || `<div class="ggrid__empty">${emptyBox('…', icon.gift)}</div>`}</section>`;
@@ -2419,7 +2425,7 @@ const cases = (() => {
     function drawCase() {
       const c = list.find((x) => x.id === S.open); if (!c) return drawList();
       root.innerHTML = `
-        <div class="page-h"><button class="icon-btn" id="kBack" aria-label="back">${icon.back}</button><h1>${esc(c.name)}</h1><span class="icon-btn is-ghost"></span></div>
+        <div class="page-h"><button class="icon-btn" id="kBack" aria-label="back">${icon.back}</button><h1>${esc(tr(`case.${c.id}`, c.name))}</h1><span class="icon-btn is-ghost"></span></div>
         <section class="cstage ccard--${c.color}">
           <span class="cstage__rays"></span>
           <div class="cstage__art" id="kArt">${chestImg(c)}</div>
@@ -2535,7 +2541,7 @@ const ball = (() => {
       const sp = 100 / (rows + 2);
       $r('#slots').style.gridTemplateColumns = `repeat(${mults.length}, 1fr)`;
       $r('#slots').style.left = $r('#slots').style.right = `${sp / 2}%`;
-      $r('#slots').innerHTML = mults.map((m, i) => `<span class="${slotCls(m)}" data-s="${i}">${m >= 100 ? Math.round(m) : m}</span>`).join('');
+      $r('#slots').innerHTML = mults.map((m, i) => { const txt = m >= 100 ? Math.round(m) : m; return `<span class="${slotCls(m)} ${String(txt).length > 4 ? 'is-long' : ''}" data-s="${i}">${txt}</span>`; }).join('');
       $r('#bNote').textContent = t('ball.note', { n: fmt(info.maxWin) });
     }
     root.querySelectorAll('#bRisk [data-r]').forEach((b) => b.addEventListener('click', () => {

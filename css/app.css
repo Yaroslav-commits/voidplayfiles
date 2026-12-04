@@ -1681,3 +1681,4 @@ h1, h2, h3, p { margin: 0; }
 .gcard img, .gcard__pic img, .ava, .cprize__img img, .nftv__art img, .chest { animation: imgIn .35s ease-out both; }
 @keyframes imgIn { from { opacity: 0; } }
 .is-lite .gcard img, .is-lite .gcard__pic img, .is-lite .ava, .is-lite .chest { animation: none; }
+.plinko__slots span.is-long { font-size: 8px; letter-spacing: -.04em; }
