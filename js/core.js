@@ -73,7 +73,7 @@ const dict = {
     'toast.gotStars': '+{n} Stars на баланс', 'toast.pickTarget': 'Выбери цель апгрейда', 'toast.pickStake': 'Введи ставку',
 
     'up.title': 'Апгрейдер', 'up.stake': 'Ставка', 'up.win': 'Цель', 'up.go': 'Прокачать', 'up.tabStars': 'Звёзды', 'up.tabGifts': 'Подарки',
-    'up.enterBet': 'Сумма ставки', 'up.giftForBet': 'Подарок для ставки', 'up.noGifts': 'У тебя пока нет подарков', 'up.noTargets': 'Подарки для апгрейда скоро появятся', 'up.noMatch': 'Ничего не найдено', 'lead.noPrizes': 'Призы сезона объявим в канале', 'free.dailyLock': 'Откроется после пополнения от {n} ⭐', 'free.ref3': 'Пригласи 3 друзей', 'free.ref3T': 'Считаются друзья, которые пополнили баланс',
+    'up.enterBet': 'Сумма ставки', 'up.giftForBet': 'Подарок для ставки', 'up.noGifts': 'У тебя пока нет подарков', 'up.noTargets': 'Подарков на складе пока нет — попробуй апгрейд на звёзды', 'up.helpTitle': 'Как работает апгрейдер', 'up.h1': 'Поставь звёзды или подарок', 'up.h2': 'Выбери цель: подарок со склада или множитель звёзд (x2, x5…)', 'up.h3': 'Чем дороже цель относительно ставки, тем меньше шанс — он показан в кольце (максимум {m}%)', 'up.h4': 'Стрелка остановилась в цветном секторе — цель твоя. Преимущество игры — {e}%', 'up.tGifts': 'Подарок', 'up.tStars': 'Звёзды', 'up.starsT': 'Выбери множитель: выиграешь ставку × множитель звёздами', 'up.won': '+{n} Stars — апгрейд удался!', 'up.noMatch': 'Ничего не найдено', 'lead.noPrizes': 'Призы сезона объявим в канале', 'free.dailyLock': 'Откроется после пополнения от {n} ⭐', 'free.ref3': 'Пригласи 3 друзей', 'free.ref3T': 'Считаются друзья, которые пополнили баланс',
     'up.topUpGifts': 'Добавить подарок', 'up.target': 'Цель апгрейда', 'up.search': 'Поиск', 'up.chance': 'шанс',
     'up.pickStake': 'Выбери ставку', 'up.pickTarget': 'Выбери цель', 'up.auto': 'Авто-цель',
 
@@ -113,7 +113,7 @@ const dict = {
     'task.left': 'осталось {t}',
 
     'lead.season': 'Сезон {n}', 'lead.active': 'идёт', 'lead.members': '{n} участников', 'lead.until': 'до {d}',
-    'lead.d': 'дн', 'lead.h': 'ч', 'lead.m': 'мин', 'lead.s': 'сек', 'lead.how': 'Как это работает', 'lead.prizes': 'Призы сезона',
+    'lead.d': 'дн', 'lead.h': 'ч', 'lead.m': 'мин', 'lead.s': 'сек', 'lead.how': 'Как это работает', 'lead.soonTag': 'Скоро', 'lead.soonTitle': 'ТОП сезона', 'lead.soonText': 'Скоро запустим первый сезон: самые активные игроки заберут призы. Следи за анонсом в канале', 'lead.soonBtn': 'Следить в канале', 'lead.prizes': 'Призы сезона',
     'lead.empty': 'В этом сезоне ещё никто не играл', 'lead.rating': 'Рейтинг по обороту',
 
     'err.already': 'Уже получено', 'err.notFound': 'Не найдено', 'err.notReady': 'Ещё не выполнено',
@@ -193,7 +193,7 @@ const dict = {
 
     'up.title': 'Upgrader', 'up.stake': 'Bet', 'up.win': 'Target', 'up.go': 'Upgrade', 'up.tabStars': 'Stars', 'up.tabGifts': 'Gifts',
     'up.enterBet': 'Bet amount', 'up.giftForBet': 'Gift to bet', 'up.noGifts': "You don't have gifts yet",
-    'up.topUpGifts': 'Add a gift', 'up.noTargets': 'Upgrade gifts are coming soon', 'up.noMatch': 'Nothing found', 'lead.noPrizes': 'Season prizes will be announced in the channel', 'free.dailyLock': 'Unlocks after a deposit of {n} ⭐ or more', 'free.ref3': 'Invite 3 friends', 'free.ref3T': 'Friends who made a deposit count', 'up.target': 'Upgrade target', 'up.search': 'Search', 'up.chance': 'chance',
+    'up.topUpGifts': 'Add a gift', 'up.noTargets': 'No gifts in stock yet — try upgrading to stars', 'up.helpTitle': 'How the upgrader works', 'up.h1': 'Bet stars or a gift', 'up.h2': 'Pick a target: a gift from stock or a star multiplier (x2, x5…)', 'up.h3': 'The pricier the target versus your bet, the lower the chance — it is shown in the ring (max {m}%)', 'up.h4': 'If the arrow stops in the coloured sector, the target is yours. Game edge — {e}%', 'up.tGifts': 'Gift', 'up.tStars': 'Stars', 'up.starsT': 'Pick a multiplier: win your bet × multiplier in stars', 'up.won': '+{n} Stars — upgrade succeeded!', 'up.noMatch': 'Nothing found', 'lead.noPrizes': 'Season prizes will be announced in the channel', 'free.dailyLock': 'Unlocks after a deposit of {n} ⭐ or more', 'free.ref3': 'Invite 3 friends', 'free.ref3T': 'Friends who made a deposit count', 'up.target': 'Upgrade target', 'up.search': 'Search', 'up.chance': 'chance',
     'up.pickStake': 'Pick a bet', 'up.pickTarget': 'Pick a target', 'up.auto': 'Auto target',
 
     'gift.title': 'How to add a gift', 'gift.warnTitle': "Don't send gifts from marketplaces",
@@ -232,7 +232,7 @@ const dict = {
     'task.left': '{t} left',
 
     'lead.season': 'Season {n}', 'lead.active': 'live', 'lead.members': '{n} players', 'lead.until': 'until {d}',
-    'lead.d': 'd', 'lead.h': 'h', 'lead.m': 'min', 'lead.s': 'sec', 'lead.how': 'How it works', 'lead.prizes': 'Season prizes',
+    'lead.d': 'd', 'lead.h': 'h', 'lead.m': 'min', 'lead.s': 'sec', 'lead.how': 'How it works', 'lead.soonTag': 'Soon', 'lead.soonTitle': 'Season TOP', 'lead.soonText': 'The first season starts soon: the most active players will win prizes. Watch the channel for the announcement', 'lead.soonBtn': 'Follow the channel', 'lead.prizes': 'Season prizes',
     'lead.empty': 'Nobody has played this season yet', 'lead.rating': 'Turnover ranking',
 
     'err.already': 'Already claimed', 'err.notFound': 'Not found', 'err.notReady': 'Not completed yet',
@@ -610,17 +610,18 @@ const api = {
       state.balance.stars = r.balance; state.inventory = r.inventory;
       if (r.catalog) this.catalog = r.catalog;
       if (r.shop) state.shop = r.shop;
-      return { ok: true, win: r.win, chance: r.chance };
+      return { ok: true, win: r.win, chance: r.chance, prize: r.prize };
     }
     const value = stakeGift ? stakeGift.price : stakeStars;
-    if (value > this.maxStake(target.price)) throw new ApiError('stake_too_big');
+    if (!target.mult && value > this.maxStake(target.price)) throw new ApiError('stake_too_big');
     if (!stakeGift && value > state.balance.stars) throw new ApiError('no_stars');
     const chance = this.chance(value, target.price);
     const win = Math.random() < chance;
     if (stakeGift) state.inventory = state.inventory.filter((g) => g.uid !== stakeGift.uid);
     else state.balance.stars -= value;
     demoTx('fee', value, { game: 'Апгрейдер', item: stakeGift ? 'nft' : 'stars', nft: stakeGift?.img });
-    if (win) { state.inventory.unshift({ ...target, uid: 'd' + Date.now() }); demoTx('win', target.price, { game: 'Апгрейдер', item: 'nft', nft: target.img }); }
+    if (win && target.mult) { state.balance.stars += target.price; demoTx('win', target.price, { game: 'Апгрейдер', item: 'stars' }); }
+    else if (win) { state.inventory.unshift({ ...target, uid: 'd' + Date.now() }); demoTx('win', target.price, { game: 'Апгрейдер', item: 'nft', nft: target.img }); }
     return { ok: true, win, chance };
   },
 
@@ -804,7 +805,7 @@ const api = {
     const now = new Date();
     const end = new Date(now.getFullYear(), now.getMonth() + 1, 1).getTime();
     return {
-      season: now.getMonth() + 1, end, players: 248,
+      season: 1, end, players: 248,
       top: DEMO_PLAYERS.map((p, i) => ({ ...p, value: 12000 - i * 1150, nft: this.catalog[i % this.catalog.length] })),
     };
   },

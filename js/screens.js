@@ -815,7 +815,7 @@ const home = (() => {
 
 // ======================= экран: апгрейдер =======================
 const upgrader = (() => {
-  const S = { tab: 'stars', stake: 0, gift: null, target: null, q: '', spinning: false, rot: 0 };
+  const S = { tab: 'stars', stake: 0, gift: null, target: null, q: '', spinning: false, rot: 0, tmode: null };
   const R = 84, C = 2 * Math.PI * R;
   const MULTS = [1.5, 2, 5, 10];
 
@@ -852,10 +852,15 @@ const upgrader = (() => {
       </section>
 
       <section class="panel">
-        <div class="panel__h"><h3>${t('up.target')}</h3><label class="search">${icon.search}<input id="tSearch" placeholder="${t('up.search')}" value="${esc(S.q)}" /></label></div>
-        <div class="chips chips--mult" id="mults">${MULTS.map((m) => `<button class="chip" data-mult="${m}">x${m}</button>`).join('')}</div>
-        <div class="ggrid" id="tGrid"></div>
-        <button class="btn btn--ghost btn--block" id="tMore"></button>
+        <div class="panel__h"><h3>${t('up.target')}</h3></div>
+        <div class="seg seg--2 seg--tmode" id="tMode"><button data-tm="gift">${icon.gift}${t('up.tGifts')}</button><button data-tm="stars">${icon.star}${t('up.tStars')}</button></div>
+        <div id="tGiftBox">
+          <label class="search search--full">${icon.search}<input id="tSearch" placeholder="${t('up.search')}" value="${esc(S.q)}" /></label>
+          <div class="chips chips--mult" id="mults">${MULTS.map((m) => `<button class="chip" data-mult="${m}">x${m}</button>`).join('')}</div>
+          <div class="ggrid" id="tGrid"></div>
+          <button class="btn btn--ghost btn--block" id="tMore"></button>
+        </div>
+        <div id="tStarBox" hidden><p class="note umult__t">${t('up.starsT')}</p><div class="umults" id="uMults"></div></div>
       </section>`;
 
     const $r = (s) => root.querySelector(s);
@@ -868,7 +873,25 @@ const upgrader = (() => {
         <span class="slot__img">${item.stars ? `<span class="slot__star">${icon.star}</span>` : giftImg(item)}</span>
         <b>${star()}${fmt(item.price)}</b>`;
     }
-    const maxFor = (g) => (g ? api.maxStake(g.price) : Infinity);
+    const maxFor = (g) => (!g ? Infinity : g.mult ? Math.floor(api.cfg('upgradeMaxWin', 20000) / g.mult) : api.maxStake(g.price));
+    const starTarget = (m) => ({ id: `x:${m}`, mult: m, stars: true, name: `x${m}`, price: 0 });
+    function drawStarTargets() {
+      const v = stakeValue();
+      $r('#uMults').innerHTML = api.cfg('upgradeMults', [1.5, 2, 3, 5, 10, 20]).map((m) => {
+        const ch = Math.min(api.cfg('maxChance', 0.75), (1 - api.cfg('houseEdge', 0.1)) / m);
+        return `<button class="umult ${S.target?.mult === m ? 'is-sel' : ''}" data-sm="${m}"><b>x${m}</b><small>${(ch * 100).toFixed(ch < 0.1 ? 1 : 0)}%</small>${v ? `<em>${star()}${fmt(Math.floor(v * m))}</em>` : ''}</button>`;
+      }).join('');
+      $r('#uMults').querySelectorAll('[data-sm]').forEach((b) => b.addEventListener('click', () => {
+        sound('tick'); haptic('select'); const m = +b.dataset.sm;
+        S.target = S.target?.mult === m ? null : starTarget(m); drawStarTargets(); drawChoices();
+      }));
+    }
+    function drawTMode() {
+      if (!S.tmode) S.tmode = api.catalog.length ? 'gift' : 'stars';
+      root.querySelectorAll('#tMode [data-tm]').forEach((b) => b.classList.toggle('is-active', b.dataset.tm === S.tmode));
+      $r('#tGiftBox').hidden = S.tmode !== 'gift'; $r('#tStarBox').hidden = S.tmode !== 'stars';
+      if (S.tmode === 'stars') drawStarTargets(); else drawTargets();
+    }
     function drawChoices() {
       // ставка звёздами не может быть больше лимита для выбранной цели
       if (S.tab === 'stars' && S.stake > maxFor(S.target)) {
@@ -877,12 +900,14 @@ const upgrader = (() => {
         const usd = root.querySelector('#betBody .amount__usd'); if (usd) usd.textContent = `≈ $${(S.stake / st.rates.usdToStars).toFixed(2)}`;
       }
       const v = stakeValue();
+      if (S.target?.mult) S.target.price = Math.floor(v * S.target.mult);
+      if (S.tmode === 'stars' && $r('#uMults')) root.querySelectorAll('#uMults [data-sm]').forEach((b) => { const e = b.querySelector('em'); const val = Math.floor(v * +b.dataset.sm); if (e) e.innerHTML = `${star()}${fmt(val)}`; else if (v) b.insertAdjacentHTML('beforeend', `<em>${star()}${fmt(val)}</em>`); });
       $r('#upHint').innerHTML = S.target ? `${t('up.maxStake', { n: '' })}${star()}${fmt(maxFor(S.target))}` : '';
       slot($r('#slotL'), S.tab === 'gifts' ? S.gift : v > 0 ? { stars: true, price: v } : null, 'L');
       slot($r('#slotR'), S.target, 'R');
       const ch = api.chance(v, S.target?.price);
       $r('#ringPct').textContent = `${(ch * 100).toFixed(ch < 0.1 ? 2 : 1).replace(/\.?0+$/, '')}%`;
-      $r('#ringMul').textContent = v && S.target ? `x${(S.target.price / v).toFixed(2)}` : 'x0';
+      $r('#ringMul').textContent = v && S.target ? `x${S.target.mult ? S.target.mult : (S.target.price / v).toFixed(2)}` : 'x0';
       $r('#ringArc').style.strokeDasharray = `${ch * C} ${C}`;
       $r('#ringArc').classList.toggle('is-zero', !ch);
       $r('#ring').classList.toggle('is-ready', !!(v && S.target));
@@ -996,10 +1021,11 @@ const upgrader = (() => {
         const won = S.target;
         ring.classList.remove('is-spinning');
         ring.classList.add(res.win ? 'is-win' : 'is-lose');
-        if (res.win) winReveal(won);
+        if (res.win && won.mult) { sound('win'); haptic('success'); confetti({ y: 0.32, count: 110 }); toast(t('up.won', { n: fmt(res.prize || won.price) }), 'win'); }
+        else if (res.win) winReveal(won);
         else { sound('lose'); haptic('error'); toast(t('toast.lose'), 'lose'); }
         if (S.tab === 'gifts') S.gift = null;
-        if (!api.catalog.some((n) => n.id === S.target?.id)) S.target = null;   // выигранный подарок ушёл со склада
+        if (!S.target?.mult && !api.catalog.some((n) => n.id === S.target?.id)) S.target = null;   // выигранный подарок ушёл со склада
         drawTargets();
         if (S.tab === 'stars') S.stake = Math.min(S.stake, Math.floor(st.balance.stars));
         drawBet(); drawChoices();
@@ -1016,14 +1042,23 @@ const upgrader = (() => {
       sound();
       openNftPicker({ title: t('up.target'), items: filtered(), selected: S.target?.id, onPick: (n) => { S.target = n; drawTargets(); drawChoices(); } });
     });
-    $r('#slotR').addEventListener('click', () => { if (S.spinning) return; sound(); openNftPicker({ title: t('up.target'), items: filtered(), selected: S.target?.id, onPick: (n) => { S.target = n; drawTargets(); drawChoices(); } }); });
+    $r('#slotR').addEventListener('click', () => { if (S.spinning) return; sound(); if (S.tmode === 'stars' || !api.catalog.length) { S.tmode = 'stars'; drawTMode(); return $r('#tStarBox').scrollIntoView({ block: 'center', behavior: 'smooth' }); } openNftPicker({ title: t('up.target'), items: filtered(), selected: S.target?.id, onPick: (n) => { S.target = n; drawTargets(); drawChoices(); } }); });
     $r('#slotL').addEventListener('click', () => { if (S.spinning) return; sound(); if (S.tab === 'stars') $r('#betIn')?.focus(); else if (!st.inventory.length) openAddGift(); });
-    $r('#upHelp').addEventListener('click', () => { sound(); openAddGift(); });
+    $r('#upHelp').addEventListener('click', () => {
+      sound();
+      sheet(`<ol class="steps">${['h1', 'h2', 'h3', 'h4'].map((k, i) => `<li><span>${i + 1}</span>${t('up.' + k, { e: Math.round(api.cfg('houseEdge', 0.1) * 100), m: Math.round(api.cfg('maxChance', 0.75) * 100) })}</li>`).join('')}</ol>`, { title: t('up.helpTitle') });
+    });
     $r('#upGo').addEventListener('click', spin);
     wireBack(root);
     $r('#ringPtr').style.transform = `rotate(${S.rot}deg)`;
 
-    drawBet(); drawTargets(); drawChoices();
+    root.querySelectorAll('#tMode [data-tm]').forEach((b) => b.addEventListener('click', () => {
+      if (S.tmode === b.dataset.tm) return;
+      sound('tick'); haptic('select'); S.tmode = b.dataset.tm;
+      if (S.target && !!S.target.mult !== (S.tmode === 'stars')) S.target = null;
+      drawTMode(); drawChoices();
+    }));
+    drawBet(); drawTMode(); drawChoices();
   }
   return { render };
 })();
@@ -1177,6 +1212,20 @@ const leaders = (() => {
   };
 
   function render(root) {
+    if (!api.gameOpen('top')) {   // ТОП ещё не запущен — красивая заглушка вместо пустого сезона
+      root.innerHTML = `
+        <section class="topsoon">
+          <span class="topsoon__rays"></span>
+          <div class="topsoon__cup">${icon.trophy}</div>
+          <span class="tag tag--glass">${icon.clock}${t('lead.soonTag')}</span>
+          <h1>${t('lead.soonTitle')}</h1>
+          <p>${t('lead.soonText')}</p>
+          <div class="topsoon__pod"><span class="p2">2</span><span class="p1">1</span><span class="p3">3</span></div>
+          <button class="btn btn--primary btn--lg btn--block" id="tsCh">${icon.bell || icon.send}${t('lead.soonBtn')}</button>
+        </section>`;
+      root.querySelector('#tsCh').addEventListener('click', () => { sound(); openLink(api.cfg('channelUrl', CONFIG.CHANNEL_URL)); });
+      return () => {};
+    }
     let iv;
     const draw = (L) => {
       const top = L.top || [];

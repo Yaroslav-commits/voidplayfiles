@@ -1645,3 +1645,39 @@ h1, h2, h3, p { margin: 0; }
 .panel__h h3 { white-space: nowrap; min-width: 0; }
 .panel__h .search { flex: 1 1 auto; min-width: 0; max-width: 46%; }
 .search input { min-width: 0; }
+
+/* ---------- апгрейдер: цель «звёзды» ---------- */
+.seg--tmode { margin-bottom: 2px; }
+.seg--tmode button { gap: 6px; }
+.seg--tmode button svg { width: 14px; height: 14px; }
+.search--full { max-width: none !important; width: 100%; margin-bottom: 10px; }
+.umult__t { margin: 0 0 10px; text-align: left; }
+.umults { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.umult { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px; border-radius: 16px; background: radial-gradient(80% 70% at 50% 0%, rgba(255, 201, 74, .14), transparent 70%), var(--surface); border: 1px solid var(--line); transition: transform .15s var(--spring), border-color .2s, box-shadow .2s; }
+.umult:active { transform: scale(.95); }
+.umult b { font: 800 20px/1 var(--ff-d); color: var(--gold); }
+.umult small { color: var(--muted); font: 700 12px/1 var(--ff-d); }
+.umult em { display: flex; align-items: center; gap: 3px; font-style: normal; color: var(--text); font: 700 12px/1 var(--ff-d); }
+.umult em .star { width: 12px; height: 12px; }
+.umult.is-sel { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(255, 201, 74, .4), 0 8px 22px rgba(255, 159, 26, .25); }
+
+/* ---------- ТОП: заглушка до запуска сезона ---------- */
+.topsoon { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 34px 18px 20px; margin-top: 6px; border-radius: var(--r-xl); text-align: center;
+  background: radial-gradient(80% 60% at 50% 0%, rgba(255, 201, 74, .28), transparent 70%), radial-gradient(70% 50% at 50% 100%, rgba(61, 107, 255, .25), transparent 70%), linear-gradient(180deg, #14142e, #08081a); border: 1px solid var(--line-2); }
+.topsoon__rays { position: absolute; left: 50%; top: 86px; width: 520px; height: 520px; margin: -260px 0 0 -260px; opacity: .55; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 201, 74, .22) 0 8deg, transparent 8deg 22.5deg); -webkit-mask: radial-gradient(circle closest-side, #000 15%, transparent 70%); mask: radial-gradient(circle closest-side, #000 15%, transparent 70%); animation: raysSpin 22s linear infinite; }
+.topsoon__cup { position: relative; width: 104px; height: 104px; padding: 22px; border-radius: 32px; background: var(--g-gold); color: #3a2500; box-shadow: 0 16px 40px rgba(255, 159, 26, .5), inset 0 2px 0 rgba(255, 255, 255, .6); animation: bob 3s ease-in-out infinite; }
+.topsoon h1 { position: relative; margin: 2px 0 0; font: 800 28px/1.1 var(--ff-d); }
+.topsoon p { position: relative; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; max-width: 300px; }
+.topsoon .tag { position: relative; }
+.topsoon__pod { position: relative; display: flex; align-items: flex-end; gap: 8px; height: 92px; margin: 6px 0 4px; }
+.topsoon__pod span { width: 72px; display: grid; place-items: start center; padding-top: 8px; border-radius: 14px 14px 6px 6px; font: 800 22px/1 var(--ff-d); color: rgba(255, 255, 255, .85);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04)); border: 1px solid var(--line-2); }
+.topsoon__pod .p1 { height: 88px; color: var(--gold); border-color: rgba(255, 201, 74, .45); background: linear-gradient(180deg, rgba(255, 201, 74, .3), rgba(255, 201, 74, .05)); }
+.topsoon__pod .p2 { height: 66px; } .topsoon__pod .p3 { height: 52px; }
+.topsoon .btn { position: relative; }
+.is-lite .topsoon__rays, .is-lite .topsoon__cup { animation: none !important; }
+/* картинки подарков и аватарки проявляются мягко, без резкого «прыжка» */
+.gcard img, .gcard__pic img, .ava, .cprize__img img, .nftv__art img, .chest { animation: imgIn .35s ease-out both; }
+@keyframes imgIn { from { opacity: 0; } }
+.is-lite .gcard img, .is-lite .gcard__pic img, .is-lite .ava, .is-lite .chest { animation: none; }
