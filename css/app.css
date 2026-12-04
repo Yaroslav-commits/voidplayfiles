@@ -1563,3 +1563,85 @@ h1, h2, h3, p { margin: 0; }
 .rp .plist, .rp .pp__h, .rp .copyrow, .rp .btn { width: 100%; }
 .prow.is-wait { opacity: 1 !important; border-color: var(--line) !important; background: rgba(0, 0, 0, .25) !important; }
 .prow.is-wait .prow__win { visibility: hidden; }
+
+/* ---------- продажа подарка ---------- */
+.nftv__btns--2 { grid-template-columns: 1fr 1fr; }
+.nftv__btns--2 .btn { min-width: 0; padding: 0 10px; font-size: 14px; }
+.nftv__btns--2 .btn svg { flex: none; }
+.sellq { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.sellq__art { width: 110px; height: 110px; border-radius: 26px; overflow: hidden; box-shadow: 0 12px 28px rgba(0, 0, 0, .5), 0 0 0 2px rgba(255, 201, 74, .5); }
+.sellq__art img { width: 100%; height: 100%; object-fit: cover; }
+.sellq h3 { margin: 4px 0 0; font: 800 19px/1.2 var(--ff-d); }
+.sellq__sum { display: flex; align-items: center; gap: 6px; color: var(--gold); font: 800 28px/1 var(--ff-d); }
+.sellq__sum .star { width: 24px; height: 24px; }
+.sellq .nftv__btns { width: 100%; }
+
+/* =====================================================================
+   Шарик (плинко)
+   ===================================================================== */
+.plinko { position: relative; aspect-ratio: 1 / 1.02; margin-bottom: 12px; border-radius: var(--r-xl); overflow: hidden;
+  background: radial-gradient(80% 60% at 50% 0%, rgba(255, 61, 127, .26), transparent 70%), radial-gradient(70% 50% at 50% 100%, rgba(61, 107, 255, .25), transparent 70%), linear-gradient(180deg, #10112a, #07071a);
+  border: 1px solid var(--line-2); }
+.plinko__pegs i { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #aab8ff 60%, #5b6bd6); box-shadow: 0 0 6px rgba(160, 180, 255, .6); }
+.plinko__slots { position: absolute; bottom: 2.5%; display: grid; gap: 3px; height: 7.5%; }
+.plinko__slots span { display: grid; place-items: center; border-radius: 7px; font: 800 9.5px/1 var(--ff-d); color: #fff; letter-spacing: -.02em; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .3); transition: transform .2s var(--spring); }
+.plinko__slots .s-grey { background: #3a3d5c; } .plinko__slots .s-blue { background: #2f5bff; } .plinko__slots .s-violet { background: #8b3dff; }
+.plinko__slots .s-pink { background: #ff3d7f; } .plinko__slots .s-gold { background: linear-gradient(180deg, #ffd76a, #ff9f1a); color: #3a2500; }
+.plinko__slots span.is-hit { animation: slotHit .5s var(--spring); }
+@keyframes slotHit { 0% { transform: translateY(0); } 40% { transform: translateY(5px) scale(1.06); filter: brightness(1.5); } 100% { transform: translateY(0); } }
+.plinko__balls { position: absolute; inset: 0; pointer-events: none; }
+.plinko__ball { position: absolute; left: 50%; top: -2%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #ffd76a 45%, #ff8a1c); box-shadow: 0 0 12px rgba(255, 200, 80, .9); }
+.plinko__win { position: absolute; bottom: 12%; z-index: 2; transform: translateX(-50%); padding: 4px 8px; border-radius: 8px; background: rgba(0, 0, 0, .65); color: var(--muted); font: 800 13px/1 var(--ff-d); pointer-events: none; animation: plusUp 1.2s ease-out forwards; }
+.plinko__win.is-plus { color: var(--gold); }
+.seg--3 { margin-bottom: 12px; }
+.seg--3 button small { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 700; opacity: .7; }
+.seg--3 button { line-height: 1.15; }
+
+/* =====================================================================
+   Шарик с водой
+   ===================================================================== */
+.wb { --wb1: #7fdcff; --wb2: #1f6bff; position: relative; display: flex; flex-direction: column; gap: 10px; padding: 12px; margin-bottom: 12px; border-radius: var(--r-xl);
+  background: radial-gradient(70% 60% at 50% 45%, color-mix(in srgb, var(--wb2) 30%, transparent), transparent 75%), linear-gradient(180deg, #0f1430, #07071a); border: 1px solid var(--line-2); }
+.wb[data-mode="mid"] { --wb1: #c39bff; --wb2: #7a2cff; }
+.wb[data-mode="hard"] { --wb1: #ffa0c4; --wb2: #ff2d6f; }
+.wb__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.wb__stats div { padding: 8px 6px; border-radius: 14px; background: rgba(0, 0, 0, .35); border: 1px solid var(--line); text-align: center; }
+.wb__stats small { display: block; color: var(--dim); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.wb__stats b { display: block; margin-top: 4px; font: 800 16px/1 var(--ff-d); }
+.wb__stats .is-accent b { color: var(--gold); }
+.wb__stage { position: relative; height: 230px; display: grid; place-items: center; }
+.wb__balloon { --s: .62; width: 170px; transform: scale(var(--s)); transform-origin: 50% 90%; transition: transform .45s var(--spring); filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .45)); }
+.wb__balloon svg { display: block; width: 100%; height: auto; overflow: visible; }
+.wb__balloon #wWater, .wb__balloon #wWave { transition: y .45s var(--ease), transform .45s var(--ease); }
+.wb__balloon.is-pump { animation: pumpWobble .4s ease-out; }
+@keyframes pumpWobble { 30% { transform: scale(calc(var(--s) * 1.08), calc(var(--s) * .94)); } 65% { transform: scale(calc(var(--s) * .96), calc(var(--s) * 1.05)); } }
+.wb.is-burst .wb__balloon { animation: pop .35s ease-out forwards; }
+@keyframes pop { 40% { transform: scale(calc(var(--s) * 1.25)); opacity: 1; } 100% { transform: scale(calc(var(--s) * 1.6)); opacity: 0; } }
+.wb__drops { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.wb__drops i { position: absolute; width: 10px; height: 14px; margin: -7px 0 0 -5px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--wb1); box-shadow: 0 0 8px var(--wb2); animation: drop .9s ease-out forwards; }
+@keyframes drop { from { transform: rotate(var(--a)) translateY(0) scale(1); opacity: 1; } to { transform: rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(.4); opacity: 0; } }
+.wb__win { position: absolute; left: 50%; top: 44%; display: flex; flex-direction: column; align-items: center; gap: 4px; transform: translate(-50%, -50%) scale(.6); opacity: 0; color: var(--gold); font: 800 30px/1 var(--ff-d); text-shadow: 0 4px 18px rgba(0, 0, 0, .7); pointer-events: none; transition: transform .35s var(--spring), opacity .25s; }
+.wb__win .star { width: 24px; height: 24px; } .wb__win small { color: #fff; font-size: 14px; }
+.wb.is-cashed .wb__win { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.wb.is-cashed .wb__balloon { opacity: .35; }
+.wb__ladder { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.wb__ladder span { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; border-radius: 10px; background: rgba(0, 0, 0, .3); border: 1px solid var(--line); font: 800 10.5px/1 var(--ff-d); color: var(--muted); white-space: nowrap; }
+.wb__ladder small { font-size: 9px; color: var(--dim); }
+.wb__ladder .is-done { color: var(--green); border-color: rgba(52, 211, 153, .35); }
+.wb__ladder .is-next { color: #fff; border-color: var(--wb1); background: color-mix(in srgb, var(--wb2) 25%, transparent); }
+.wb__acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.wb__acts .btn { min-width: 0; padding: 0 8px; font-size: 15px; }
+.btn--water { background: linear-gradient(180deg, #8fe3ff 0%, #2f9cf3 50%, #1247c2 100%); color: #fff; box-shadow: 0 6px 0 #0a2a8a, 0 14px 24px rgba(40, 140, 255, .4), inset 0 2px 0 rgba(255, 255, 255, .55); margin-bottom: 6px; }
+.btn--water:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 #0a2a8a, inset 0 2px 0 rgba(255, 255, 255, .55); }
+.wb__acts .btn--cash:disabled { animation: none; filter: grayscale(.7) brightness(.7); }
+.is-lite .wb__balloon { transition: none; }
+
+/* ---------- мелкие правки для узких экранов ---------- */
+.me__stats b { white-space: nowrap; font-size: clamp(13px, 4.2vw, 16px); }
+.me__stats div { min-width: 0; padding: 0 4px; }
+.wcard small { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.nftv__btns--stack { grid-template-columns: 1fr; }
+.nftv__btns--stack .btn { width: 100%; }
+.panel__h h3 { white-space: nowrap; min-width: 0; }
+.panel__h .search { flex: 1 1 auto; min-width: 0; max-width: 46%; }
+.search input { min-width: 0; }

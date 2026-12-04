@@ -23,7 +23,7 @@ const CONFIG = {
   SUPPORT_URL: USER_CFG.SUPPORT_URL || 'https://t.me/voidplay_support',
   TERMS_URL: USER_CFG.TERMS_URL || 'https://telegra.ph/',
   GIFTS_ACCOUNT: USER_CFG.GIFTS_ACCOUNT || '@voidplay',
-  SUBSCRIBE_REWARD: 15,
+  SUBSCRIBE_REWARD: 10,
   // ?dev=42 — локальная проверка с бэкендом в DEV_MODE (без Telegram)
   DEV_USER: qs.get('dev') || '',
   TOAST_MS: 3000,
@@ -87,7 +87,7 @@ const dict = {
 
     'pay.title': 'Кошелёк', 'pay.dep': 'Пополнить', 'pay.wd': 'Вывести', 'pay.balance': 'Баланс',
     'pay.amount': 'Сумма', 'pay.packs': 'Быстрый выбор', 'pay.min': 'Введи сумму', 'pay.payStars': 'Оплатить {n} ⭐',
-    'err.needDeposit': 'Доступно после первого пополнения от 50 ⭐', 'cases.title': 'Кейсы', 'cases.sub': 'Открывай кейсы — забирай звёзды и настоящие NFT', 'cases.upTo': 'до', 'cases.open': 'Открыть за {n}', 'cases.fast': 'Быстро', 'cases.inside': 'Что внутри', 'cases.rtp': 'Возврат {r}%', 'cases.got': '+{n} Stars на баланс', 'cases.helpTitle': 'Как работают кейсы', 'cases.h1': 'Выбери кейс и открой его за звёзды', 'cases.h2': 'Лента остановится на призе: звёзды сразу на баланс, NFT — в инвентарь', 'cases.h3': 'Шансы каждого приза указаны в кейсе. В среднем кейсы возвращают {r}% цены — это преимущество игры', 'crash.title': 'Самолётик', 'crash.soon': 'Взлёт', 'crash.betsOpen': 'Ставки принимаются · {n} с', 'crash.gone': 'Улетел!', 'crash.bet': 'Поставить', 'crash.next': 'В следующий полёт', 'crash.cash': 'Забрать', 'crash.cancel': 'Отменить ставку', 'crash.unqueue': 'Отменить', 'crash.queued': 'Ставка {n} ⭐ уйдёт в следующий полёт', 'crash.inRound': 'Твоя ставка {n} ⭐ в этом полёте', 'crash.autoAt': 'автовывод {x}', 'crash.took': 'Забрал {x} · +{n}', 'crash.won': '+{n} Stars на {x}!', 'crash.lost': 'Самолётик улетел на {x}', 'crash.late': 'Не успел — самолётик уже улетел', 'crash.auto': 'Автовывод', 'crash.autoT': 'Забрать само на множителе', 'crash.ifAuto': 'Заберёшь', 'crash.note': 'Максимальный выигрыш за ставку — {n} ⭐', 'crash.bets': 'Ставки', 'crash.empty': 'В этом полёте ещё никто не играет', 'crash.helpTitle': 'Как играть в Самолётик', 'crash.h1': 'Сделай ставку, пока идёт отсчёт до взлёта', 'crash.h2': 'Самолётик взлетает — множитель растёт с x1.00', 'crash.h3': 'Жми «Забрать», пока он не улетел: получишь ставку × множитель. Не успел — ставка сгорает', 'crash.h4': 'Автовывод заберёт выигрыш сам на нужном множителе. Преимущество игры — {e}%: на дистанции игроки получают назад {e}% меньше поставленного, это честно и проверяемо', 'crash.fairT': 'Точка, где улетит самолётик, зашифрована в hash ещё до взлёта. После полёта раскрывается seed — по формуле ниже результат пересчитает кто угодно.', 'err.wdPending': 'Дождись выплаты прошлой заявки — потом можно новую', 'err.slow': 'Слишком быстро — подожди секунду', 'boot.tgTitle': 'Игра открывается в Telegram', 'boot.tgText': 'Запусти бота и нажми «Играть»', 'boot.tgBtn': 'Открыть бота',
+    'err.needDeposit': 'Доступно после первого пополнения от 50 ⭐', 'ball.title': 'Шарик', 'ball.drop': 'Бросить шарик', 'ball.low': 'Низкий риск', 'ball.mid': 'Средний', 'ball.high': 'Высокий', 'ball.wait': 'Дождись, пока шарики упадут', 'ball.note': 'Максимальный выигрыш за бросок — {n} ⭐', 'ball.helpTitle': 'Как играть в Шарик', 'ball.h1': 'Выбери ставку и риск и брось шарик', 'ball.h2': 'Шарик отскакивает от штырьков и падает в лунку — ставка умножается на её множитель', 'ball.h3': 'Чем выше риск, тем больше множители по краям и меньше в центре. Преимущество игры — {e}%', 'water.title': 'Шарик с водой', 'water.next': 'Дальше', 'water.safe': 'Не лопнет', 'water.pump': 'Накачать', 'water.start': 'Начать', 'water.easy': 'Лёгкий', 'water.mid': 'Средний', 'water.hard': 'Сложный', 'water.burst': 'Шарик лопнул!', 'water.inGame': 'Ставка {n} ⭐ — качай или забирай', 'water.helpTitle': 'Как играть в Шарик с водой', 'water.h1': 'Сделай ставку и выбери сложность', 'water.h2': 'Каждое «Накачать» добавляет воды и поднимает множитель', 'water.h3': 'Шарик может лопнуть на любом накачивании — тогда ставка сгорает', 'water.h4': 'Нажми «Забрать», чтобы получить ставку × множитель. Преимущество игры — {e}%', 'cases.title': 'Кейсы', 'cases.sub': 'Открывай кейсы — забирай звёзды и настоящие NFT', 'cases.upTo': 'до', 'cases.open': 'Открыть за {n}', 'cases.fast': 'Быстро', 'cases.inside': 'Что внутри', 'cases.rtp': 'Возврат {r}%', 'cases.got': '+{n} Stars на баланс', 'cases.helpTitle': 'Как работают кейсы', 'cases.h1': 'Выбери кейс и открой его за звёзды', 'cases.h2': 'Лента остановится на призе: звёзды сразу на баланс, NFT — в инвентарь', 'cases.h3': 'Шансы каждого приза указаны в кейсе. В среднем кейсы возвращают {r}% цены — это преимущество игры', 'crash.title': 'Самолётик', 'crash.soon': 'Взлёт', 'crash.betsOpen': 'Ставки принимаются · {n} с', 'crash.gone': 'Улетел!', 'crash.bet': 'Поставить', 'crash.next': 'В следующий полёт', 'crash.cash': 'Забрать', 'crash.cancel': 'Отменить ставку', 'crash.unqueue': 'Отменить', 'crash.queued': 'Ставка {n} ⭐ уйдёт в следующий полёт', 'crash.inRound': 'Твоя ставка {n} ⭐ в этом полёте', 'crash.autoAt': 'автовывод {x}', 'crash.took': 'Забрал {x} · +{n}', 'crash.won': '+{n} Stars на {x}!', 'crash.lost': 'Самолётик улетел на {x}', 'crash.late': 'Не успел — самолётик уже улетел', 'crash.auto': 'Автовывод', 'crash.autoT': 'Забрать само на множителе', 'crash.ifAuto': 'Заберёшь', 'crash.note': 'Максимальный выигрыш за ставку — {n} ⭐', 'crash.bets': 'Ставки', 'crash.empty': 'В этом полёте ещё никто не играет', 'crash.helpTitle': 'Как играть в Самолётик', 'crash.h1': 'Сделай ставку, пока идёт отсчёт до взлёта', 'crash.h2': 'Самолётик взлетает — множитель растёт с x1.00', 'crash.h3': 'Жми «Забрать», пока он не улетел: получишь ставку × множитель. Не успел — ставка сгорает', 'crash.h4': 'Автовывод заберёт выигрыш сам на нужном множителе. Преимущество игры — {e}%: на дистанции игроки получают назад {e}% меньше поставленного, это честно и проверяемо', 'crash.fairT': 'Точка, где улетит самолётик, зашифрована в hash ещё до взлёта. После полёта раскрывается seed — по формуле ниже результат пересчитает кто угодно.', 'err.wdPending': 'Дождись выплаты прошлой заявки — потом можно новую', 'err.slow': 'Слишком быстро — подожди секунду', 'boot.tgTitle': 'Игра открывается в Telegram', 'boot.tgText': 'Запусти бота и нажми «Играть»', 'boot.tgBtn': 'Открыть бота',
     'pay.wdStars': 'Вывести ≈ {n} TON', 'pay.wdWallet': 'Твой TON-кошелёк', 'pay.wdWalletPh': 'Адрес UQ… или EQ…', 'pay.wdGet': 'Получишь', 'pay.wdRate': 'Вывод только в TON · комиссия {p}% · обычно до 24 часов', 'pay.wdNeedDep': 'Вывод откроется после пополнения от {n}', 'pay.badWallet': 'Проверь адрес TON-кошелька', 'pay.cash': 'Вывод временно недоступен — попробуй позже или забери подарком', 'ph.title': 'История раундов', 'ph.btn': 'История', 'ph.empty': 'Сыгранных раундов пока нет', 'ph.round': 'Раунд #{n}', 'ph.took': 'забрал банк', 'ph.replay': 'Повтор раунда', 'ph.again': 'Прокрутить ещё раз', 'ph.players': 'Участники', 'ph.you': 'ты', 'ph.gifts': 'подарков в банке: {n}', 'ph.ago': '{n} назад', 'qc.title': 'Быстрые ставки', 'qc.text': 'Настрой кнопки под себя. Число — поставить ровно столько, +N или −N — прибавить или убавить, x2 — удвоить, max — весь баланс', 'qc.save': 'Сохранить', 'qc.reset': 'По умолчанию', 'qc.bad': 'Кнопка {n}: непонятное значение', 'pvp.minBet': 'Минимальная ставка — {n} ⭐', 'pvp.noFee': 'Без комиссии — весь банк победителю', 'pvp.mult': 'Множитель', 'pvp.chanceIf': 'Шанс с этой ставкой', 'pvp.winIf': 'Заберёшь при победе', 'pvp.last': 'Успей!', 'pvp.lucky': 'Удача!', 'pvp.chance': 'шанс', 'pay.via': 'Оплата через Telegram Stars', 'pay.wdNote': 'Заявка уходит администратору, вывод — подарком или звёздами',
     'pay.paid': 'Оплата прошла!', 'pay.wdSent': 'Заявка на вывод отправлена', 'pay.minWd': 'Минимум для вывода: {n}',
 
@@ -99,7 +99,7 @@ const dict = {
     'prof.historyEmpty': 'Транзакций пока нет', 'prof.shareText': 'Залетай — играй и забирай подарки!',
     'prof.balance': 'Баланс', 'prof.items': 'Подарков', 'prof.friends': 'Друзей', 'prof.settings': 'Настройки',
 
-    'tx.fee': 'Ставка', 'tx.win': 'Выигрыш', 'tx.dep': 'Пополнение', 'tx.wd': 'Вывод', 'tx.bonus': 'Бонус', 'tx.ref': 'Реферальный бонус',
+    'tx.sell': 'Продажа подарка', 'nft.sell': 'Продать за {n}', 'nft.sellQ': 'Продать {g}?', 'nft.sellT': 'Звёзды сразу придут на баланс, а подарок уйдёт проекту. Отменить продажу нельзя.', 'nft.sellOk': 'Продано! +{n} Stars', 'nft.sellYes': 'Да, продать', 'common.cancel': 'Отмена', 'tx.fee': 'Ставка', 'tx.win': 'Выигрыш', 'tx.dep': 'Пополнение', 'tx.wd': 'Вывод', 'tx.bonus': 'Бонус', 'tx.ref': 'Реферальный бонус',
 
     'ref.title': 'Друзья', 'ref.systemText': 'Зови друзей и зарабатывай вместе с ними',
     'ref.perFriend': '+{n} ⭐ за друга', 'ref.perDeposit': '{n}% с комиссии',
@@ -206,7 +206,7 @@ const dict = {
 
     'pay.title': 'Wallet', 'pay.dep': 'Top up', 'pay.wd': 'Withdraw', 'pay.balance': 'Balance',
     'pay.amount': 'Amount', 'pay.packs': 'Quick pick', 'pay.min': 'Enter an amount', 'pay.payStars': 'Pay {n} ⭐',
-    'err.needDeposit': 'Available after your first deposit of 50 ⭐ or more', 'cases.title': 'Cases', 'cases.sub': 'Open cases — win stars and real NFTs', 'cases.upTo': 'up to', 'cases.open': 'Open for {n}', 'cases.fast': 'Fast', 'cases.inside': 'What is inside', 'cases.rtp': 'Return {r}%', 'cases.got': '+{n} Stars added', 'cases.helpTitle': 'How cases work', 'cases.h1': 'Pick a case and open it with stars', 'cases.h2': 'The strip stops on your prize: stars go to balance, NFTs to inventory', 'cases.h3': 'Every prize chance is shown in the case. On average cases return {r}% of the price — that is the game edge', 'crash.title': 'Plane', 'crash.soon': 'Take-off', 'crash.betsOpen': 'Bets are open · {n} s', 'crash.gone': 'Flew away!', 'crash.bet': 'Place bet', 'crash.next': 'Next flight', 'crash.cash': 'Cash out', 'crash.cancel': 'Cancel bet', 'crash.unqueue': 'Cancel', 'crash.queued': 'Your {n} ⭐ bet goes into the next flight', 'crash.inRound': 'Your {n} ⭐ bet is in this flight', 'crash.autoAt': 'auto cash-out {x}', 'crash.took': 'Cashed out {x} · +{n}', 'crash.won': '+{n} Stars at {x}!', 'crash.lost': 'The plane flew away at {x}', 'crash.late': 'Too late — the plane is gone', 'crash.auto': 'Auto cash-out', 'crash.autoT': 'Cash out automatically at', 'crash.ifAuto': 'You get', 'crash.note': 'Max win per bet — {n} ⭐', 'crash.bets': 'Bets', 'crash.empty': 'Nobody is in this flight yet', 'crash.helpTitle': 'How to play Plane', 'crash.h1': 'Bet while the countdown to take-off runs', 'crash.h2': 'The plane takes off and the multiplier grows from x1.00', 'crash.h3': 'Tap Cash out before it flies away to get bet × multiplier. Too late and the bet is lost', 'crash.h4': 'Auto cash-out takes the win at your multiplier. The game edge is {e}%: over time players get back {e}% less than they bet — fair and verifiable', 'crash.fairT': 'The point where the plane flies away is locked in the hash before take-off. After the flight the seed is revealed so anyone can recheck the result.', 'err.wdPending': 'Wait until your previous withdrawal is paid', 'err.slow': 'Too fast — wait a second', 'boot.tgTitle': 'The game opens in Telegram', 'boot.tgText': 'Start the bot and tap Play', 'boot.tgBtn': 'Open the bot',
+    'err.needDeposit': 'Available after your first deposit of 50 ⭐ or more', 'ball.title': 'Ball', 'ball.drop': 'Drop the ball', 'ball.low': 'Low risk', 'ball.mid': 'Medium', 'ball.high': 'High', 'ball.wait': 'Wait until the balls land', 'ball.note': 'Max win per drop — {n} ⭐', 'ball.helpTitle': 'How to play Ball', 'ball.h1': 'Pick a bet and risk and drop the ball', 'ball.h2': 'The ball bounces off the pins into a slot — your bet is multiplied by it', 'ball.h3': 'Higher risk means bigger edge multipliers and smaller centre ones. Game edge — {e}%', 'water.title': 'Water balloon', 'water.next': 'Next', 'water.safe': 'Safe', 'water.pump': 'Pump', 'water.start': 'Start', 'water.easy': 'Easy', 'water.mid': 'Medium', 'water.hard': 'Hard', 'water.burst': 'The balloon burst!', 'water.inGame': 'Bet {n} ⭐ — pump or cash out', 'water.helpTitle': 'How to play Water balloon', 'water.h1': 'Place a bet and pick a difficulty', 'water.h2': 'Every Pump adds water and raises the multiplier', 'water.h3': 'The balloon may burst on any pump — then the bet is lost', 'water.h4': 'Tap Cash out to get bet × multiplier. Game edge — {e}%', 'cases.title': 'Cases', 'cases.sub': 'Open cases — win stars and real NFTs', 'cases.upTo': 'up to', 'cases.open': 'Open for {n}', 'cases.fast': 'Fast', 'cases.inside': 'What is inside', 'cases.rtp': 'Return {r}%', 'cases.got': '+{n} Stars added', 'cases.helpTitle': 'How cases work', 'cases.h1': 'Pick a case and open it with stars', 'cases.h2': 'The strip stops on your prize: stars go to balance, NFTs to inventory', 'cases.h3': 'Every prize chance is shown in the case. On average cases return {r}% of the price — that is the game edge', 'crash.title': 'Plane', 'crash.soon': 'Take-off', 'crash.betsOpen': 'Bets are open · {n} s', 'crash.gone': 'Flew away!', 'crash.bet': 'Place bet', 'crash.next': 'Next flight', 'crash.cash': 'Cash out', 'crash.cancel': 'Cancel bet', 'crash.unqueue': 'Cancel', 'crash.queued': 'Your {n} ⭐ bet goes into the next flight', 'crash.inRound': 'Your {n} ⭐ bet is in this flight', 'crash.autoAt': 'auto cash-out {x}', 'crash.took': 'Cashed out {x} · +{n}', 'crash.won': '+{n} Stars at {x}!', 'crash.lost': 'The plane flew away at {x}', 'crash.late': 'Too late — the plane is gone', 'crash.auto': 'Auto cash-out', 'crash.autoT': 'Cash out automatically at', 'crash.ifAuto': 'You get', 'crash.note': 'Max win per bet — {n} ⭐', 'crash.bets': 'Bets', 'crash.empty': 'Nobody is in this flight yet', 'crash.helpTitle': 'How to play Plane', 'crash.h1': 'Bet while the countdown to take-off runs', 'crash.h2': 'The plane takes off and the multiplier grows from x1.00', 'crash.h3': 'Tap Cash out before it flies away to get bet × multiplier. Too late and the bet is lost', 'crash.h4': 'Auto cash-out takes the win at your multiplier. The game edge is {e}%: over time players get back {e}% less than they bet — fair and verifiable', 'crash.fairT': 'The point where the plane flies away is locked in the hash before take-off. After the flight the seed is revealed so anyone can recheck the result.', 'err.wdPending': 'Wait until your previous withdrawal is paid', 'err.slow': 'Too fast — wait a second', 'boot.tgTitle': 'The game opens in Telegram', 'boot.tgText': 'Start the bot and tap Play', 'boot.tgBtn': 'Open the bot',
     'pay.wdStars': 'Withdraw ≈ {n} TON', 'pay.wdWallet': 'Your TON wallet', 'pay.wdWalletPh': 'Address UQ… or EQ…', 'pay.wdGet': 'You get', 'pay.wdRate': 'TON only · fee {p}% · usually within 24 hours', 'pay.wdNeedDep': 'Withdrawals unlock after a deposit of {n} or more', 'pay.badWallet': 'Check the TON wallet address', 'pay.cash': 'Withdrawals are temporarily unavailable — try later or take a gift', 'ph.title': 'Round history', 'ph.btn': 'History', 'ph.empty': 'No rounds played yet', 'ph.round': 'Round #{n}', 'ph.took': 'took the pot', 'ph.replay': 'Round replay', 'ph.again': 'Spin again', 'ph.players': 'Players', 'ph.you': 'you', 'ph.gifts': 'gifts in pot: {n}', 'ph.ago': '{n} ago', 'qc.title': 'Quick bets', 'qc.text': 'Set the buttons your way. A number sets the bet, +N or −N adds or subtracts, x2 doubles, max bets the whole balance', 'qc.save': 'Save', 'qc.reset': 'Default', 'qc.bad': 'Button {n}: unknown value', 'pvp.minBet': 'Minimum bet is {n} ⭐', 'pvp.noFee': 'No fee — the winner takes the whole pot', 'pvp.mult': 'Multiplier', 'pvp.chanceIf': 'Chance with this bet', 'pvp.winIf': 'You get if you win', 'pvp.last': 'Hurry!', 'pvp.lucky': 'Lucky!', 'pvp.chance': 'chance', 'pay.via': 'Paid with Telegram Stars', 'pay.wdNote': 'The request goes to an admin; payout as a gift or stars',
     'pay.paid': 'Payment received!', 'pay.wdSent': 'Withdrawal request sent', 'pay.minWd': 'Minimum withdrawal: {n}',
 
@@ -218,7 +218,7 @@ const dict = {
     'prof.historyEmpty': 'No transactions yet', 'prof.shareText': 'Join in — play and win gifts!',
     'prof.balance': 'Balance', 'prof.items': 'Gifts', 'prof.friends': 'Friends', 'prof.settings': 'Settings',
 
-    'tx.fee': 'Bet', 'tx.win': 'Win', 'tx.dep': 'Deposit', 'tx.wd': 'Withdrawal', 'tx.bonus': 'Bonus', 'tx.ref': 'Referral bonus',
+    'tx.sell': 'Gift sold', 'nft.sell': 'Sell for {n}', 'nft.sellQ': 'Sell {g}?', 'nft.sellT': 'Stars arrive instantly and the gift goes to the project. A sale cannot be undone.', 'nft.sellOk': 'Sold! +{n} Stars', 'nft.sellYes': 'Yes, sell', 'common.cancel': 'Cancel', 'tx.fee': 'Bet', 'tx.win': 'Win', 'tx.dep': 'Deposit', 'tx.wd': 'Withdrawal', 'tx.bonus': 'Bonus', 'tx.ref': 'Referral bonus',
 
     'ref.title': 'Friends', 'ref.systemText': 'Invite friends and earn together',
     'ref.perFriend': '+{n} ⭐ per friend', 'ref.perDeposit': '{n}% of the fee',
@@ -422,7 +422,7 @@ const state = {
   user: { id: 0, name: 'Игрок', username: '', photo: '', avatar: '' },
   balance: { stars: 0 },
   rates: { tonToStars: 120, usdToStars: 50, tonOut: 150 },
-  subscribed: false, wallet: null, daily: { ready: true, reward: 5 }, inventory: [], transactions: [],
+  subscribed: false, wallet: null, daily: { ready: true, reward: 3 }, inventory: [], transactions: [],
   referrals: { count: 0, earned: 0, list: [], level: 1, perFriend: 10, percent: 5, refDeposits: 0 },
   tasks: [], packs: [{ stars: 100, bonus: 0 }, { stars: 500, bonus: 0 }, { stars: 1000, bonus: 0 }],
   levels: null, mines: null, config: {},
@@ -520,7 +520,7 @@ const api = {
       state.subscribed = localStorage.getItem('vp_subscribed') === '1';
       state.daily = { ready: localStorage.getItem('vp_daily') !== new Date().toDateString(), reward: 5 };
     } catch (e) { /* ignore */ }
-    state.config = { welcomeBonus: 10, dailyReward: 5, ton: { enabled: true, minStars: 50 } };
+    state.config = { welcomeBonus: 5, dailyReward: 3, subscribeReward: 10, ton: { enabled: true, minStars: 50 } };
     state.inventory = [DEMO_CATALOG[9], DEMO_CATALOG[10], DEMO_CATALOG[7]].map((g, i) => ({ ...g, uid: 'd' + i }));
     state.transactions = [
       { type: 'fee', game: 'Апгрейдер', item: 'nft', amount: 390, nft: DEMO_CATALOG[10].img, date: Date.now() - 3600e3 },
@@ -529,10 +529,9 @@ const api = {
     ];
     state.referrals = { ...state.referrals, list: DEMO_PLAYERS.slice(0, 2).map((p, i) => ({ ...p, earned: [25, 10][i] })), count: 2, earned: 35 };
     state.tasks = [
-      { id: 'bets5', title: 'Сделай 5 ставок', text: 'Сыграй 5 раз в любой игре — хоть по 1 ⭐', reward: 10, progress: 2, goal: 5, endsIn: 864e5 * 5 },
-      { id: 'sub', title: 'Подписка', text: 'Подпишись на канал', reward: 5, progress: 1, goal: 1, endsIn: 864e5 * 5 },
-      { id: 'dep1', title: 'Первое пополнение', text: 'Пополни баланс на любую сумму', reward: 20, progress: 1, goal: 1, claimed: true, endsIn: 864e5 * 5 },
-      { id: 'ref3', title: 'Пригласи друзей', text: 'Пригласи 3 друзей по своей ссылке', reward: 50, progress: 2, goal: 3, endsIn: 864e5 * 5 },
+      { id: 'bets5', title: 'Сделай 5 ставок', text: 'Сыграй 5 раз в любой игре', reward: 5, progress: 2, goal: 5, endsIn: 864e5 * 5 },
+      { id: 'dep1', title: 'Пополни баланс', text: 'Пополни баланс на 50 ⭐ или больше', reward: 10, progress: 50, goal: 50, claimed: true, endsIn: 864e5 * 5 },
+      { id: 'ref3', title: 'Пригласи друзей', text: 'Пригласи 3 друзей, которые пополнят баланс', reward: 30, progress: 2, goal: 3, endsIn: 864e5 * 5 },
     ];
     return false;
   },
@@ -699,6 +698,14 @@ const api = {
     return { ok: true };
   },
 
+  // ---------- Шарик и Шарик с водой ----------
+  async ballInfo() { return this.live ? request('/api/ball') : demoGames2.ballInfo(); },
+  async ballDrop(stake, risk) { return this.live ? request('/api/ball/drop', { stake, risk }) : demoGames2.ballDrop(stake, risk); },
+  async waterInfo() { return this.live ? request('/api/water') : demoGames2.waterInfo(); },
+  async waterStart(stake, mode) { const r = this.live ? await request('/api/water/start', { stake, mode }) : demoGames2.waterStart(stake, mode); state.balance.stars = r.balance; return r; },
+  async waterPump() { const r = this.live ? await request('/api/water/pump', {}) : demoGames2.waterPump(); state.balance.stars = r.balance; return r; },
+  async waterCash() { const r = this.live ? await request('/api/water/cashout', {}) : demoGames2.waterCash(); state.balance.stars = r.balance; return r; },
+
   // ---------- Кейсы ----------
   async cases() { return this.live ? (await request('/api/cases')).cases : demoCases.list(); },
   async caseOpen(id) {
@@ -740,6 +747,14 @@ const api = {
     const r = await request('/api/shop/buy', { id }); state.balance.stars = r.balance; state.inventory = r.inventory; state.shop = r.shop; return r;
   },
   admin(action, data) { return action ? request('/api/admin/act', { action, ...data }, { timeout: 30000 }) : request('/api/admin'); },
+  async nftSell(uid) {
+    if (!this.live) {
+      const g = state.inventory.find((x) => x.uid === uid); if (!g) throw new ApiError('not_found');
+      const pay = g.sell || Math.floor((g.price || 0) * 0.85); state.inventory = state.inventory.filter((x) => x.uid !== uid);
+      state.balance.stars += pay; demoTx('sell', pay); return { paid: pay, balance: state.balance.stars, inventory: state.inventory };
+    }
+    const r = await request('/api/nft/sell', { uid }); state.balance.stars = r.balance; state.inventory = r.inventory; return r;
+  },
   async nftWithdraw(uid) {
     if (!this.live) throw new ApiError('not_found');
     const r = await request('/api/nft/withdraw', { uid }, { timeout: 20000 }); state.balance.stars = r.balance; state.inventory = r.inventory; return r;
@@ -796,6 +811,25 @@ const api = {
 };
 
 // ---------- Демо-PvP (только без сервера): раунды с ботами, логика как на сервере ----------
+// демо-режим Шарика и Шарика с водой (та же математика, что на сервере)
+const demoGames2 = {
+  B: { rows: 10, risk: { low: [7.83, 2.94, 1.54, 1.4, 0.7, 0.55, 0.7, 1.4, 1.54, 2.94, 7.83], mid: [21.35, 4.85, 1.94, 1.36, 0.58, 0.39, 0.58, 1.36, 1.94, 4.85, 21.35], high: [73.65, 9.69, 2.91, 0.87, 0.29, 0.19, 0.29, 0.87, 2.91, 9.69, 73.65] }, minBet: 1, maxBet: 1000, maxWin: 20000, edge: 0.04 },
+  Q: { easy: 0.05, mid: 0.12, hard: 0.25 }, g: null,
+  ballInfo() { return this.B; },
+  ballDrop(stake, risk) {
+    if (stake > state.balance.stars) throw new ApiError('no_stars');
+    const path = Array.from({ length: 10 }, () => (Math.random() < 0.5 ? 0 : 1)), slot = path.reduce((x, y) => x + y, 0), mult = this.B.risk[risk][slot];
+    const win = Math.floor(stake * mult); state.balance.stars += win - stake; demoTx('fee', stake, { game: 'Шарик', item: 'stars' }); if (win) demoTx('win', win, { game: 'Шарик', item: 'stars' });
+    return { path, slot, mult, win, balance: state.balance.stars };
+  },
+  m(mode, k) { return k <= 0 ? 1 : Math.floor((0.96 / Math.pow(1 - this.Q[mode], k)) * 100) / 100; },
+  view() { const g = this.g; return g && { stake: g.stake, mode: g.mode, pumps: g.pumps, mult: this.m(g.mode, g.pumps), next: this.m(g.mode, g.pumps + 1), win: g.pumps ? Math.floor(g.stake * this.m(g.mode, g.pumps)) : 0 }; },
+  waterInfo() { return { game: this.view(), modes: Object.fromEntries(Object.entries(this.Q).map(([k, q]) => [k, { burst: q, steps: Array.from({ length: 15 }, (_, i) => this.m(k, i + 1)) }])), minBet: 1, maxBet: 1000, maxWin: 20000, edge: 0.04 }; },
+  waterStart(stake, mode) { if (stake > state.balance.stars) throw new ApiError('no_stars'); state.balance.stars -= stake; this.g = { stake, mode, pumps: 0 }; return { game: this.view(), balance: state.balance.stars }; },
+  waterPump() { if (Math.random() < this.Q[this.g.mode]) { this.g = null; return { burst: true, game: null, balance: state.balance.stars }; } this.g.pumps++; return { burst: false, game: this.view(), balance: state.balance.stars }; },
+  waterCash() { const v = this.view(); this.g = null; state.balance.stars += v.win; demoTx('win', v.win, { game: 'Шарик с водой', item: 'stars' }); return { cashed: true, win: v.win, mult: v.mult, game: null, balance: state.balance.stars }; },
+};
+
 // демо-режим кейсов (шансы — как на сервере при возврате 88%)
 const demoCases = {
   C: [
@@ -1062,7 +1096,7 @@ function syncOverlay() {
   ov.classList.toggle('is-on', stack.length > 0);
   document.body.classList.toggle('is-locked', stack.length > 0);
   // кнопка «Назад» Telegram: открыта шторка или вложенный экран (апгрейдер, мины, друзья)
-  const sub = typeof current === 'function' && ['upgrader', 'mines', 'crash', 'cases', 'referrals'].includes(current());
+  const sub = typeof current === 'function' && ['upgrader', 'mines', 'crash', 'cases', 'ball', 'waterball', 'referrals'].includes(current());
   if (tg?.BackButton) { try { stack.length || sub ? tg.BackButton.show() : tg.BackButton.hide(); } catch (e) { /* ignore */ } }
 }
 function closeTop() { const top = stack[stack.length - 1]; if (top && top.closable()) { top.close(); return true; } return false; }

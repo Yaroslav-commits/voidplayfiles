@@ -411,11 +411,31 @@ function openNft(g) {
         <button class="btn btn--primary btn--lg" id="nftPvp">${icon.swords}${t('nft.pvp')}</button>
         <button class="btn btn--ghost btn--lg" id="nftUp">${t('nft.upg')}</button>
       </div>
-      <button class="btn btn--pink btn--lg btn--block" id="nftWd">${icon.up}${t('nft.wd')}</button>
+      <div class="nftv__btns nftv__btns--stack">
+        <button class="btn btn--pink btn--lg" id="nftWd">${icon.up}${t('nft.wd')}</button>
+        ${g.sell ? `<button class="btn btn--gold btn--lg" id="nftSell">${icon.star}${t('nft.sell', { n: fmt(g.sell) })}</button>` : ''}
+      </div>
       <p class="note">${t('nft.fee')}: ${star()}${fmt(g.fee || 0)}</p>
     </div>`, { title: '' });
   s.el.querySelector('#nftPvp').addEventListener('click', () => { sound(); s.close(); go('pvp'); });
   s.el.querySelector('#nftUp').addEventListener('click', () => { sound(); s.close(); go('upgrader'); });
+  s.el.querySelector('#nftSell')?.addEventListener('click', () => {
+    if (busy) return;
+    sound(); haptic('medium');
+    const q = sheet(`<div class="sellq">
+        <div class="sellq__art">${giftImg(g)}</div>
+        <h3>${t('nft.sellQ', { g: esc(g.name) })}</h3>
+        <div class="sellq__sum">+${star()}${fmt(g.sell)}</div>
+        <p class="note">${t('nft.sellT')}</p>
+        <div class="nftv__btns nftv__btns--2"><button class="btn btn--ghost btn--lg" id="sqNo">${t('common.cancel')}</button><button class="btn btn--gold btn--lg" id="sqYes">${t('nft.sellYes')}</button></div>
+      </div>`, { title: '' });
+    q.el.querySelector('#sqNo').addEventListener('click', () => { sound(); q.close(); });
+    q.el.querySelector('#sqYes').addEventListener('click', async (e) => {
+      if (busy) return; busy = true; e.currentTarget.disabled = true; haptic('heavy');
+      try { const r = await api.nftSell(g.uid); balanceChanged(); q.close(); s.close(); sound('win'); haptic('success'); confetti({ count: 70 }); toast(t('nft.sellOk', { n: fmt(r.paid) }), 'win'); }
+      catch (err) { busy = false; e.currentTarget.disabled = false; errToast(err); }
+    });
+  });
   s.el.querySelector('#nftWd').addEventListener('click', async (e) => {
     if (busy) return;
     if ((g.fee || 0) > api.state.balance.stars) { s.close(); openPay('dep'); return toast(t('toast.noStars'), 'error'); }
@@ -624,7 +644,7 @@ const home = (() => {
   const GAMES = [
     { id: 'upgrade', c: 'blue', route: 'upgrader' }, { id: 'mines', c: 'blue', route: 'mines' },
     { id: 'cases', c: 'pink', route: 'cases' }, { id: 'crash', c: 'blue', route: 'crash' }, { id: 'lottery', c: 'pink' },
-    { id: 'hockey', c: 'blue' }, { id: 'waterball', c: 'pink' }, { id: 'ball', c: 'pink' },
+    { id: 'ball', c: 'pink', route: 'ball' }, { id: 'waterball', c: 'pink', route: 'waterball' }, { id: 'hockey', c: 'blue' },
   ];
 
   function winItem(w, isNew) {
@@ -1279,10 +1299,10 @@ const bonus = (() => {
 const profile = (() => {
   const pad = (n) => String(n).padStart(2, '0');
   const dt = (ts) => { const d = new Date(ts); return `${pad(d.getDate())}.${pad(d.getMonth() + 1)} · ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
-  const TX_ICO = { fee: icon.arrowUp, win: icon.trophy, dep: icon.down, wd: icon.up, bonus: icon.gift, ref: icon.people };
+  const TX_ICO = { fee: icon.arrowUp, win: icon.trophy, dep: icon.down, wd: icon.up, bonus: icon.gift, ref: icon.people, sell: icon.star };
 
   function txRow(x) {
-    const plus = ['win', 'dep', 'bonus', 'ref'].includes(x.type);
+    const plus = ['win', 'dep', 'bonus', 'ref', 'sell'].includes(x.type);
     const sub = [x.game, dt(x.date)].filter(Boolean).map(esc).join(' · ');
     return `<div class="tx tx--${x.type}">
       <span class="tx__ico">${x.nft ? giftImg(x.nft) : TX_ICO[x.type] || icon.star}</span>
@@ -1345,7 +1365,10 @@ const profile = (() => {
       });
       $r('#wd').addEventListener('click', () => { sound(); haptic(); openPay('wd'); });
       $r('#invAll')?.addEventListener('click', () => { sound(); openInventory(); });
-      root.querySelectorAll('.ggrid [data-k]').forEach((b) => b.addEventListener('click', () => { sound(); go('upgrader'); }));
+      root.querySelectorAll('.ggrid [data-k]').forEach((b) => b.addEventListener('click', () => {
+        sound(); const g = inv.find((x) => x.uid === b.dataset.k);
+        if (g?.nft) openNft(g); else openInventory();
+      }));
       $r('#invAdd').addEventListener('click', () => { sound(); openAddGift(); });
       $r('#refBan').addEventListener('click', () => { sound(); go('referrals'); });
       $r('#support').addEventListener('click', () => { sound(); openLink(api.cfg('supportUrl', CONFIG.SUPPORT_URL)); });
@@ -2311,6 +2334,7 @@ const cases = (() => {
       <rect x="18" y="84" width="84" height="5" rx="2.5" fill="#000" opacity=".18"/>
     </svg>`;
   }
+  const chestImg = (c, cls = '') => `<img class="chest ${cls}" src="img/cases/${esc(c.id)}.webp" alt="" decoding="async" onerror="this.outerHTML=this.dataset.svg" data-svg="${esc(chest(c.color, cls))}" />`;
   const prizeArt = (it, price) => (it.kind === 'nft' && it.gift ? `<span class="cprize__img">${giftImg(it.gift)}</span>`
     : it.kind === 'nft' ? `<span class="cprize__ico cprize__ico--gift">${icon.gift}</span>` : `<span class="cprize__ico">${icon.star}</span>`);
   const prizeCard = (it, price, cls = '') => `
@@ -2330,7 +2354,7 @@ const cases = (() => {
         <p class="cases__sub">${t('cases.sub')}</p>
         <section class="cgrid">${list.map((c) => `
           <button class="ccard ccard--${c.color}" data-case="${c.id}">
-            <span class="ccard__glow"></span>${chest(c.color, 'ccard__art')}
+            <span class="ccard__glow"></span>${chestImg(c, 'ccard__art')}
             <b class="ccard__name">${esc(c.name)}</b>
             <span class="ccard__top">${t('cases.upTo')} ${star()}${fmt(c.top)}</span>
             <span class="ccard__price">${star()}${fmt(c.price)}</span>
@@ -2349,7 +2373,7 @@ const cases = (() => {
         <div class="page-h"><button class="icon-btn" id="kBack" aria-label="back">${icon.back}</button><h1>${esc(c.name)}</h1><span class="icon-btn is-ghost"></span></div>
         <section class="cstage ccard--${c.color}">
           <span class="cstage__rays"></span>
-          <div class="cstage__art" id="kArt">${chest(c.color)}</div>
+          <div class="cstage__art" id="kArt">${chestImg(c)}</div>
           <div class="cstrip" id="kStrip" hidden><div class="cstrip__track" id="kTrack"></div><i class="cstrip__ptr"></i></div>
         </section>
         <div class="crow">
@@ -2405,6 +2429,225 @@ const cases = (() => {
     api.cases().then((l) => { list = l; if (alive) (S.open ? drawCase() : drawList()); }).catch((e) => { errToast(e); });
     drawList();
     return () => { alive = false; cancelAnimationFrame(raf); S.busy = false; if (api.live) api.refresh().catch(() => {}); };
+  }
+  return { render };
+})();
+
+// ======================= общие кусочки для игр «ставка → результат» =======================
+const betBox = (id, amount, hint = '') => `
+  <label class="amount">
+    <span class="amount__l">${t('up.enterBet')}</span>
+    <span class="amount__in">${star()}<input id="${id}" inputmode="numeric" placeholder="0" value="${amount || ''}" autocomplete="off" /></span>
+    <span class="amount__usd" id="${id}Hint">${hint}</span>
+  </label>
+  <div class="chips chips--4" data-for="${id}"><button class="chip" data-d="+10">+10</button><button class="chip" data-d="+50">+50</button><button class="chip" data-d="x2">x2</button><button class="chip" data-d="max">MAX</button></div>`;
+function wireBet(root, id, get, set, max) {
+  const inp = root.querySelector(`#${id}`); fitAmount(inp);
+  inp.addEventListener('input', () => { set(Math.min(max(), Math.max(0, parseInt(inp.value.replace(/\D/g, ''), 10) || 0))); inp.value = get() || ''; });
+  root.querySelectorAll(`[data-for="${id}"] [data-d]`).forEach((b) => b.addEventListener('click', () => {
+    sound('tick'); haptic('select');
+    const d = b.dataset.d, bal = Math.floor(api.state.balance.stars);
+    set(Math.min(max(), d === 'max' ? bal : d === 'x2' ? get() * 2 : get() + Number(d)));
+    inp.value = get() || ''; fitAmount(inp); inp.dispatchEvent(new Event('change'));
+  }));
+  return inp;
+}
+
+// ======================= экран: Шарик (плинко) =======================
+const ball = (() => {
+  const S = { stake: 0, risk: 'mid' };
+  const RISKS = ['low', 'mid', 'high'];
+  const slotCls = (m) => (m >= 10 ? 's-gold' : m >= 3 ? 's-pink' : m >= 1.3 ? 's-violet' : m >= 1 ? 's-blue' : 's-grey');
+  function openHelp() {
+    sheet(`<ol class="steps">${['h1', 'h2', 'h3'].map((k, i) => `<li><span>${i + 1}</span>${t('ball.' + k, { e: Math.round(api.cfg('ballEdge', 0.04) * 100) })}</li>`).join('')}</ol>`, { title: t('ball.helpTitle') });
+  }
+  function render(root) {
+    let alive = true, info = null, flying = 0;
+    const $r = (q) => root.querySelector(q);
+    root.innerHTML = `
+      ${pageHead(t('ball.title'), 'bHelp')}
+      <section class="plinko" id="board"><div class="plinko__pegs" id="pegs"></div><div class="plinko__slots" id="slots"></div><div class="plinko__balls" id="balls"></div></section>
+      <div class="seg seg--3" id="bRisk">${RISKS.map((r) => `<button data-r="${r}" class="${S.risk === r ? 'is-active' : ''}">${t('ball.' + r)}</button>`).join('')}</div>
+      <section class="panel">${betBox('bIn', S.stake)}
+        <button class="btn btn--xl btn--block btn--primary" id="bGo">${icon.play}${t('ball.drop')}</button>
+        <p class="note" id="bNote"></p></section>`;
+    wireBack(root);
+    $r('#bHelp').addEventListener('click', () => { sound(); openHelp(); });
+    wireBet(root, 'bIn', () => S.stake, (v) => { S.stake = v; }, () => info?.maxBet || 1000);
+
+    function drawBoard() {
+      const rows = info.rows, mults = info.risk[S.risk];
+      let pegs = '';
+      for (let r = 0; r < rows; r++) for (let k = 0; k <= r + 1; k++) {
+        const x = 50 + (k - (r + 1) / 2) * (100 / (rows + 2)), y = 6 + r * (84 / rows);
+        pegs += `<i style="left:${x}%;top:${y}%"></i>`;
+      }
+      $r('#pegs').innerHTML = pegs;
+      const sp = 100 / (rows + 2);
+      $r('#slots').style.gridTemplateColumns = `repeat(${mults.length}, 1fr)`;
+      $r('#slots').style.left = $r('#slots').style.right = `${sp / 2}%`;
+      $r('#slots').innerHTML = mults.map((m, i) => `<span class="${slotCls(m)}" data-s="${i}">${m >= 100 ? Math.round(m) : m}</span>`).join('');
+      $r('#bNote').textContent = t('ball.note', { n: fmt(info.maxWin) });
+    }
+    root.querySelectorAll('#bRisk [data-r]').forEach((b) => b.addEventListener('click', () => {
+      if (flying) return toast(t('ball.wait'));
+      sound('tick'); haptic('select'); S.risk = b.dataset.r;
+      root.querySelectorAll('#bRisk [data-r]').forEach((x) => x.classList.toggle('is-active', x === b)); drawBoard();
+    }));
+
+    function animate(res) {
+      const rows = info.rows, board = $r('#board');
+      const el = document.createElement('span'); el.className = 'plinko__ball'; $r('#balls').appendChild(el);
+      const pts = [[50, -2]]; let pos = 0;
+      for (let r = 0; r < rows; r++) {
+        pos += res.path[r] ? 0.5 : -0.5;
+        pts.push([50 + pos * (100 / (rows + 2)), 6 + r * (84 / rows) + 84 / rows / 2]);
+      }
+      pts.push([50 + pos * (100 / (rows + 2)), 95]);
+      const frames = pts.map(([x, y], i) => ({ left: `${x}%`, top: `${y}%`, offset: i / (pts.length - 1), easing: 'cubic-bezier(.4,0,.6,1)' }));
+      const dur = reduce() ? 300 : 260 * pts.length;
+      const a = el.animate(frames, { duration: dur, fill: 'forwards' });
+      let k = 0; const tk = setInterval(() => { if (++k >= rows || !alive) return clearInterval(tk); sound('tick'); }, dur / pts.length);
+      a.onfinish = () => {
+        clearInterval(tk); flying--;
+        const slot = $r(`#slots [data-s="${res.slot}"]`); if (slot) { slot.classList.remove('is-hit'); void slot.offsetWidth; slot.classList.add('is-hit'); }
+        const fl = document.createElement('span'); fl.className = `plinko__win ${res.mult >= 1 ? 'is-plus' : ''}`;
+        const sp = 100 / (rows + 2); fl.style.left = `${sp / 2 + (res.slot + 0.5) * sp}%`; fl.textContent = `x${res.mult}`;
+        board.appendChild(fl); setTimeout(() => fl.remove(), 1200); setTimeout(() => el.remove(), 400);
+        api.state.balance.stars = res.balance; balanceChanged();
+        if (res.mult >= 3) { sound('win'); haptic('success'); if (res.mult >= 10) confetti({ y: 0.4, count: 100 }); } else if (res.mult >= 1) { sound('open'); haptic('light'); } else haptic('light');
+      };
+    }
+    $r('#bGo').addEventListener('click', async () => {
+      if (!info) return;
+      if (!S.stake) { $r('#bIn').focus(); return toast(t('toast.pickStake'), 'error'); }
+      if (S.stake > api.state.balance.stars) { sound('lose'); openPay('dep'); return toast(t('toast.noStars'), 'error'); }
+      if (flying >= 6) return;
+      flying++; sound(); haptic('medium');
+      api.state.balance.stars -= S.stake; balanceChanged();             // ставку видно сразу, выигрыш — когда шарик упадёт
+      try { const r = await api.ballDrop(S.stake, S.risk); if (alive) animate(r); else flying--; }
+      catch (e) { flying--; api.state.balance.stars += S.stake; balanceChanged(); errToast(e); }
+    });
+
+    api.ballInfo().then((d) => { info = d; if (alive) drawBoard(); }).catch(errToast);
+    return () => { alive = false; if (api.live) api.refresh().catch(() => {}); };
+  }
+  return { render };
+})();
+
+// ======================= экран: Шарик с водой =======================
+const waterball = (() => {
+  const S = { stake: 0, mode: 'mid', busy: false };
+  const MODES = ['easy', 'mid', 'hard'];
+  function openHelp() {
+    sheet(`<ol class="steps">${['h1', 'h2', 'h3', 'h4'].map((k, i) => `<li><span>${i + 1}</span>${t('water.' + k, { e: Math.round(api.cfg('waterEdge', 0.04) * 100) })}</li>`).join('')}</ol>`, { title: t('water.helpTitle') });
+  }
+  function render(root) {
+    let alive = true, info = null, g = null;
+    const $r = (q) => root.querySelector(q);
+    root.innerHTML = `
+      ${pageHead(t('water.title'), 'wHelp')}
+      <section class="wb" id="wb">
+        <div class="wb__stats"><div><small>${t('mines.mult')}</small><b id="wMult">x1.00</b></div><div class="is-accent"><small>${t('water.next')}</small><b id="wNext">—</b></div><div><small>${t('water.safe')}</small><b id="wSafe">—</b></div></div>
+        <div class="wb__stage">
+          <div class="wb__balloon" id="wBall">
+            <svg viewBox="0 0 120 150" aria-hidden="true">
+              <defs>
+                <radialGradient id="wbG" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".18" stop-color="var(--wb1)"/><stop offset="1" stop-color="var(--wb2)"/></radialGradient>
+                <clipPath id="wbClip"><path d="M60 6C30 6 10 32 10 62c0 34 26 60 50 66 24-6 50-32 50-66C110 32 90 6 60 6z"/></clipPath>
+              </defs>
+              <path d="M60 6C30 6 10 32 10 62c0 34 26 60 50 66 24-6 50-32 50-66C110 32 90 6 60 6z" fill="url(#wbG)" opacity=".55"/>
+              <g clip-path="url(#wbClip)"><rect id="wWater" x="0" y="130" width="120" height="130" fill="var(--wb2)" opacity=".85"/>
+                <path id="wWave" d="M0 0q15-6 30 0t30 0 30 0 30 0v8H0z" fill="var(--wb1)" opacity=".9" transform="translate(0 130)"/></g>
+              <path d="M60 6C30 6 10 32 10 62c0 34 26 60 50 66 24-6 50-32 50-66C110 32 90 6 60 6z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+              <ellipse cx="38" cy="36" rx="10" ry="16" fill="#fff" opacity=".45" transform="rotate(-25 38 36)"/>
+              <path d="M54 127l6 9 6-9z" fill="var(--wb2)"/><path d="M60 136q-4 8 2 14" stroke="#cfd8ff" stroke-width="1.6" fill="none"/>
+            </svg>
+          </div>
+          <div class="wb__drops" id="wDrops"></div>
+          <div class="wb__win" id="wWin"></div>
+        </div>
+        <div class="wb__ladder" id="wLadder"></div>
+      </section>
+      <div id="wCtl"></div>`;
+    wireBack(root);
+    $r('#wHelp').addEventListener('click', () => { sound(); openHelp(); });
+
+    function drawCtl() {
+      const ctl = $r('#wCtl');
+      if (g) {
+        ctl.innerHTML = `<div class="wb__acts">
+          <button class="btn btn--xl btn--water" id="wPump">${icon.down}${t('water.pump')}</button>
+          <button class="btn btn--xl btn--cash" id="wCash" ${g.pumps ? '' : 'disabled'}>${t('crash.cash')} <b>${fmt(g.win)}</b>${star()}</button></div>
+          <p class="note">${t('water.inGame', { n: fmt(g.stake) })}</p>`;
+        $r('#wPump').addEventListener('click', pump); $r('#wCash').addEventListener('click', cash);
+      } else {
+        ctl.innerHTML = `<div class="seg seg--3" id="wMode">${MODES.map((m) => `<button data-m="${m}" class="${S.mode === m ? 'is-active' : ''}">${t('water.' + m)}<small>${info ? Math.round(info.modes[m].burst * 100) : '—'}%</small></button>`).join('')}</div>
+          <section class="panel">${betBox('wIn', S.stake)}<button class="btn btn--xl btn--block btn--primary" id="wGo">${icon.play}${t('water.start')}</button><p class="note">${t('crash.note', { n: fmt(info?.maxWin || 20000) })}</p></section>`;
+        wireBet(root, 'wIn', () => S.stake, (v) => { S.stake = v; }, () => info?.maxBet || 1000);
+        root.querySelectorAll('#wMode [data-m]').forEach((b) => b.addEventListener('click', () => { sound('tick'); haptic('select'); S.mode = b.dataset.m; drawCtl(); drawStage(); }));
+        $r('#wGo').addEventListener('click', start);
+      }
+    }
+    function drawStage(burst = false) {
+      const mode = g?.mode || S.mode, k = g?.pumps || 0;
+      const wb = $r('#wb'); wb.dataset.mode = mode;
+      const scale = 0.62 + Math.min(1, k / 12) * 0.5;
+      $r('#wBall').style.setProperty('--s', burst ? scale : scale);
+      const lvl = 128 - Math.min(1, (k + 1) / 13) * 112;
+      $r('#wWater').setAttribute('y', lvl); $r('#wWave').setAttribute('transform', `translate(0 ${lvl - 4})`);
+      $r('#wMult').textContent = `x${(g?.mult || 1).toFixed(2)}`;
+      $r('#wNext').textContent = g ? `x${g.next.toFixed(2)}` : '—';
+      $r('#wSafe').textContent = info ? `${Math.round((1 - info.modes[mode].burst) * 100)}%` : '—';
+      const steps = info ? info.modes[mode].steps : [];
+      $r('#wLadder').innerHTML = steps.slice(Math.max(0, k - 1), Math.max(0, k - 1) + 7).map((m, i) => {
+        const n = Math.max(0, k - 1) + i + 1;
+        return `<span class="${n <= k ? 'is-done' : n === k + 1 ? 'is-next' : ''}"><small>${n}</small>x${m.toFixed(2)}</span>`;
+      }).join('');
+    }
+    async function start() {
+      if (S.busy) return;
+      if (!S.stake) { $r('#wIn').focus(); return toast(t('toast.pickStake'), 'error'); }
+      if (S.stake > api.state.balance.stars) { sound('lose'); openPay('dep'); return toast(t('toast.noStars'), 'error'); }
+      S.busy = true; sound(); haptic('medium');
+      try { const r = await api.waterStart(S.stake, S.mode); g = r.game; balanceChanged(); $r('#wb').classList.remove('is-burst', 'is-cashed'); $r('#wWin').textContent = ''; drawCtl(); drawStage(); }
+      catch (e) { errToast(e); }
+      S.busy = false;
+    }
+    async function pump() {
+      if (S.busy || !g) return;
+      S.busy = true; $r('#wPump').disabled = true; haptic('medium'); sound('tick');
+      const ball = $r('#wBall'); ball.classList.remove('is-pump'); void ball.offsetWidth; ball.classList.add('is-pump');
+      try {
+        const r = await api.waterPump();
+        await wait(reduce() ? 0 : 380);
+        if (r.burst) {
+          g = null; burst(); sound('lose'); haptic('error'); toast(t('water.burst'), 'lose');
+        } else if (r.cashed) { g = null; cashed(r); } else { g = r.game; drawStage(); if (g.pumps % 3 === 0) sound('open'); }
+        balanceChanged();
+      } catch (e) { errToast(e); }
+      S.busy = false; drawCtl();
+    }
+    async function cash() {
+      if (S.busy || !g || !g.pumps) return;
+      S.busy = true; haptic('heavy');
+      try { const r = await api.waterCash(); g = null; cashed(r); balanceChanged(); } catch (e) { errToast(e); }
+      S.busy = false; drawCtl();
+    }
+    function cashed(r) {
+      $r('#wb').classList.add('is-cashed'); $r('#wWin').innerHTML = `+${fmt(r.win)}${star()}<small>x${Number(r.mult).toFixed(2)}</small>`;
+      sound('win'); haptic('success'); if (r.mult >= 2) confetti({ y: 0.35, count: 90 }); toast(t('toast.gotStars', { n: fmt(r.win) }), 'win');
+      setTimeout(() => { if (alive && !g) { $r('#wb').classList.remove('is-cashed'); drawStage(); } }, 1800);
+    }
+    function burst() {
+      const wb = $r('#wb'); wb.classList.add('is-burst');
+      $r('#wDrops').innerHTML = Array.from({ length: 14 }, (_, i) => `<i style="--a:${i * 25.7}deg;--d:${60 + (i % 4) * 22}px"></i>`).join('');
+      setTimeout(() => { if (!alive) return; wb.classList.remove('is-burst'); $r('#wDrops').innerHTML = ''; drawStage(); }, 1300);
+    }
+
+    api.waterInfo().then((d) => { info = d; g = d.game; if (!alive) return; drawCtl(); drawStage(); }).catch(errToast);
+    drawCtl();
+    return () => { alive = false; if (api.live) api.refresh().catch(() => {}); };
   }
   return { render };
 })();
