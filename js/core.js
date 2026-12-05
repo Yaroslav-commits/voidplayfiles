@@ -33,8 +33,8 @@ const CONFIG = {
 };
 
 // Слабый телефон → «лёгкий режим» (без постоянных анимаций). Telegram Android пишет класс устройства в User-Agent
-const LITE = /\b(LOW|AVERAGE)\)?$/i.test(navigator.userAgent) || /Telegram-Android.*\b(LOW|AVERAGE)\b/i.test(navigator.userAgent)
-  || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3 || qs.get('lite') === '1';
+const LITE = qs.get('lite') !== '0' && (/\b(LOW|AVERAGE)\)?$/i.test(navigator.userAgent) || /Telegram-Android.*\b(LOW|AVERAGE)\b/i.test(navigator.userAgent)
+  || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3 || qs.get('lite') === '1');
 if (LITE) document.documentElement.classList.add('is-lite');
 
 // ======================= тексты RU / EN =======================
@@ -816,7 +816,7 @@ const api = {
 // ---------- Демо-PvP (только без сервера): раунды с ботами, логика как на сервере ----------
 // демо-режим Шарика и Шарика с водой (та же математика, что на сервере)
 const demoGames2 = {
-  B: { rows: 10, risk: { low: [7.83, 2.94, 1.54, 1.4, 0.7, 0.55, 0.7, 1.4, 1.54, 2.94, 7.83], mid: [21.35, 4.85, 1.94, 1.36, 0.58, 0.39, 0.58, 1.36, 1.94, 4.85, 21.35], high: [73.65, 9.69, 2.91, 0.87, 0.29, 0.19, 0.29, 0.87, 2.91, 9.69, 73.65] }, minBet: 1, maxBet: 1000, maxWin: 20000, edge: 0.04 },
+  B: { rows: 10, risk: { low: [7.83, 2.94, 1.54, 1.4, 0.7, 0.55, 0.7, 1.4, 1.54, 2.94, 7.83], mid: [21.35, 4.85, 1.94, 1.36, 0.58, 0.39, 0.58, 1.36, 1.94, 4.85, 21.35], high: [73.65, 9.69, 2.91, 0.87, 0.29, 0.19, 0.29, 0.87, 2.91, 9.69, 73.65] }, minBet: 1, maxBet: 500, maxWin: 5000, edge: 0.04 },
   Q: { easy: 0.05, mid: 0.12, hard: 0.25 }, g: null,
   ballInfo() { return this.B; },
   ballDrop(stake, risk) {
@@ -827,7 +827,7 @@ const demoGames2 = {
   },
   m(mode, k) { return k <= 0 ? 1 : Math.floor((0.96 / Math.pow(1 - this.Q[mode], k)) * 100) / 100; },
   view() { const g = this.g; return g && { stake: g.stake, mode: g.mode, pumps: g.pumps, mult: this.m(g.mode, g.pumps), next: this.m(g.mode, g.pumps + 1), win: g.pumps ? Math.floor(g.stake * this.m(g.mode, g.pumps)) : 0 }; },
-  waterInfo() { return { game: this.view(), modes: Object.fromEntries(Object.entries(this.Q).map(([k, q]) => [k, { burst: q, steps: Array.from({ length: 15 }, (_, i) => this.m(k, i + 1)) }])), minBet: 1, maxBet: 1000, maxWin: 20000, edge: 0.04 }; },
+  waterInfo() { return { game: this.view(), modes: Object.fromEntries(Object.entries(this.Q).map(([k, q]) => [k, { burst: q, steps: Array.from({ length: 15 }, (_, i) => this.m(k, i + 1)) }])), minBet: 1, maxBet: 500, maxWin: 5000, edge: 0.04 }; },
   waterStart(stake, mode) { if (stake > state.balance.stars) throw new ApiError('no_stars'); state.balance.stars -= stake; this.g = { stake, mode, pumps: 0 }; return { game: this.view(), balance: state.balance.stars }; },
   waterPump() { if (Math.random() < this.Q[this.g.mode]) { this.g = null; return { burst: true, game: null, balance: state.balance.stars }; } this.g.pumps++; return { burst: false, game: this.view(), balance: state.balance.stars }; },
   waterCash() { const v = this.view(); this.g = null; state.balance.stars += v.win; demoTx('win', v.win, { game: 'Шарик с водой', item: 'stars' }); return { cashed: true, win: v.win, mult: v.mult, game: null, balance: state.balance.stars }; },
@@ -883,7 +883,7 @@ const demoCrash = {
     });
     if (r.my) players.unshift({ ...state.user, amount: r.my.amount, cashout: r.my.cashout, payout: r.my.payout });
     const out = { id: r.id, phase, now: n, startAt: r.startAt, rate: this.RATE, betSeconds: 8, hash: 'demo', open: true, players, count: players.length,
-      total: players.reduce((a, p) => a + p.amount, 0), my: r.my ? { ...r.my } : null, history: this.hist, minBet: 1, maxBet: 1000, maxWin: 20000, maxMult: 100, edge: this.EDGE };
+      total: players.reduce((a, p) => a + p.amount, 0), my: r.my ? { ...r.my } : null, history: this.hist, minBet: 1, maxBet: 500, maxWin: 5000, maxMult: 100, edge: this.EDGE };
     if (phase === 'fly') out.mult = cur;
     if (phase === 'crashed') Object.assign(out, { crash: r.crash, crashAt: r.crashAt, seed: 'demo', nextAt: r.crashAt + 4000 });
     return out;

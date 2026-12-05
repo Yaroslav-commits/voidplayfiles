@@ -875,7 +875,7 @@ const upgrader = (() => {
         <span class="slot__img">${item.stars ? `<span class="slot__star">${icon.star}</span>` : giftImg(item)}</span>
         <b>${star()}${fmt(item.price)}</b>`;
     }
-    const maxFor = (g) => (!g ? Infinity : g.mult ? Math.floor(api.cfg('upgradeMaxWin', 20000) / g.mult) : api.maxStake(g.price));
+    const maxFor = (g) => (!g ? Infinity : g.mult ? Math.floor(api.cfg('upgradeMaxWin', 5000) / g.mult) : api.maxStake(g.price));
     const starTarget = (m) => ({ id: `x:${m}`, mult: m, stars: true, name: `x${m}`, price: 0 });
     function drawStarTargets() {
       const v = stakeValue();
@@ -2267,6 +2267,16 @@ const crash = (() => {
     }
 
     // ---------- небо: кривая и самолётик ----------
+    const dims = { w: 0, h: 0 };
+    const measure = () => { const sk = $r('#sky'); if (sk) { dims.w = sk.clientWidth; dims.h = sk.clientHeight; } };
+    const onResize = () => measure();
+    window.addEventListener('resize', onResize);
+    function placePlane(x, y, a) {   // x, y — в координатах графика; двигаем через transform, без перерасчёта вёрстки
+      if (!dims.w) measure();
+      const pl = $r('#cPlane'); if (!pl) return;
+      pl.style.transform = `translate(${(x / VW) * dims.w}px, ${(y / VH) * dims.h}px) rotate(${a + 18}deg)`;
+      pl.style.setProperty('--px', `${(x / VW) * dims.w}px`); pl.style.setProperty('--py', `${(y / VH) * dims.h}px`); pl.style.setProperty('--pa', `${a + 18}deg`);
+    }
     function plot(ms, m) {
       const W = Math.max(9000, ms * 1.18), H = Math.max(1, (m - 1) * 1.3);
       const pt = (tm) => {
@@ -2278,10 +2288,10 @@ const crash = (() => {
       const [ex, ey] = pt(ms), [bx, by] = pt(Math.max(0, ms - 400));
       $r('#cLine').setAttribute('d', d);
       $r('#cArea').setAttribute('d', `${d}L${ex.toFixed(1)} ${VH - PB}L${PL} ${VH - PB}Z`);
-      const ang = Math.atan2((by - ey) * ($r('#sky').clientHeight / VH), (ex - bx) * ($r('#sky').clientWidth / VW)) * 180 / Math.PI;
+      if (!dims.w) measure();
+      const ang = Math.atan2((by - ey) * (dims.h / VH), (ex - bx) * (dims.w / VW)) * 180 / Math.PI;
       const pl = $r('#cPlane');
-      pl.style.left = `${(ex / VW) * 100}%`; pl.style.top = `${(ey / VH) * 100}%`;
-      pl.style.setProperty('--a', `${-Math.max(4, Math.min(48, ang || 10))}deg`);
+      placePlane(ex, ey, -Math.max(4, Math.min(48, ang || 10)));
     }
     function frame() {
       if (!alive) return;
@@ -2324,7 +2334,7 @@ const crash = (() => {
         roundId = st.id; lastWhole = 1; crashedShown = null;
         $r('#sky').classList.remove('is-gone'); $r('#cCount').textContent = '';
         if (st.phase !== 'crashed') { $r('#cLine').setAttribute('d', ''); $r('#cArea').setAttribute('d', ''); }
-        const pl = $r('#cPlane'); pl.style.left = `${(PL / VW) * 100}%`; pl.style.top = `${((VH - PB) / VH) * 100}%`; pl.style.setProperty('--a', '-8deg');
+        placePlane(PL + 24, VH - PB - 4, -8);
       }
       if (st.phase === 'crashed' && crashedShown !== st.id) {
         crashedShown = st.id;
@@ -2353,7 +2363,7 @@ const crash = (() => {
     }
 
     poll(); raf = requestAnimationFrame(frame);
-    return () => { alive = false; clearTimeout(pollT); cancelAnimationFrame(raf); if (api.live) api.refresh().catch(() => {}); else balanceChanged(); };
+    return () => { alive = false; clearTimeout(pollT); cancelAnimationFrame(raf); window.removeEventListener('resize', onResize); if (api.live) api.refresh().catch(() => {}); else balanceChanged(); };
   }
   return { render };
 })();
@@ -2528,7 +2538,7 @@ const ball = (() => {
         <p class="note" id="bNote"></p></section>`;
     wireBack(root);
     $r('#bHelp').addEventListener('click', () => { sound(); openHelp(); });
-    wireBet(root, 'bIn', () => S.stake, (v) => { S.stake = v; }, () => info?.maxBet || 1000);
+    wireBet(root, 'bIn', () => S.stake, (v) => { S.stake = v; }, () => info?.maxBet || 500);
 
     function drawBoard() {
       const rows = info.rows, mults = info.risk[S.risk];
@@ -2638,8 +2648,8 @@ const waterball = (() => {
         $r('#wPump').addEventListener('click', pump); $r('#wCash').addEventListener('click', cash);
       } else {
         ctl.innerHTML = `<div class="seg seg--3" id="wMode">${MODES.map((m) => `<button data-m="${m}" class="${S.mode === m ? 'is-active' : ''}">${t('water.' + m)}<small>${info ? Math.round(info.modes[m].burst * 100) : '—'}%</small></button>`).join('')}</div>
-          <section class="panel">${betBox('wIn', S.stake)}<button class="btn btn--xl btn--block btn--primary" id="wGo">${icon.play}${t('water.start')}</button><p class="note">${t('crash.note', { n: fmt(info?.maxWin || 20000) })}</p></section>`;
-        wireBet(root, 'wIn', () => S.stake, (v) => { S.stake = v; }, () => info?.maxBet || 1000);
+          <section class="panel">${betBox('wIn', S.stake)}<button class="btn btn--xl btn--block btn--primary" id="wGo">${icon.play}${t('water.start')}</button><p class="note">${t('crash.note', { n: fmt(info?.maxWin || 5000) })}</p></section>`;
+        wireBet(root, 'wIn', () => S.stake, (v) => { S.stake = v; }, () => info?.maxBet || 500);
         root.querySelectorAll('#wMode [data-m]').forEach((b) => b.addEventListener('click', () => { sound('tick'); haptic('select'); S.mode = b.dataset.m; drawCtl(); drawStage(); }));
         $r('#wGo').addEventListener('click', start);
       }

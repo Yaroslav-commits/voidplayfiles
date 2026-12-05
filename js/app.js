@@ -73,7 +73,7 @@ function relocalize() { navActive = ''; drawHead(); render(); }
 
 // ======================= связь =======================
 function netbar(text, kind) {
-  const el = $('#netbar');
+  const el = $('#netbar'); if (!el) return;
   if (!text) { el.classList.remove('is-on'); return; }
   el.className = `netbar netbar--${kind} is-on`;
   el.innerHTML = `${kind === 'off' ? icon.wifiOff : icon.check}<span>${text}</span>`;
